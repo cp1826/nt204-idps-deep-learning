@@ -5,7 +5,6 @@
 | Tài liệu | Nội dung |
 | --- | --- |
 | [Kế hoạch 10 ngày](Ke_hoach_10_ngay_NT204_IDPS.md) | Lịch thực hiện hiện tại, đầu ra từng ngày và tiêu chí bàn giao. |
-| [Kế hoạch 5 tuần](Ke_hoach_IDPS_Deep_Learning.md) | Bản tham khảo ban đầu, với thiết kế thực nghiệm trên UNSW-NB15. |
 
 ## Làm việc từ máy khác
 
