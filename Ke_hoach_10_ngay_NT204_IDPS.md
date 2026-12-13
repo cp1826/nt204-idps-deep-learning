@@ -1,21 +1,25 @@
-# Kế hoạch 10 ngày hoàn thành đồ án NT204
+# Kế hoạch 10 ngày hoàn thành đồ án NT204 sau báo cáo giữa kỳ
 
-**Đề tài** — Khảo sát IDPS sử dụng Deep Learning, thực nghiệm phát hiện xâm nhập trên CIC-IDS2017 Cleaned và mô phỏng ngăn chặn.
+**Đề tài** — IDPS sử dụng Deep Learning. Phần thực nghiệm đánh giá DNN và mô phỏng hai chế độ IDS/IPS trên các bản ghi luồng mạng CIC-IDS2017 Cleaned.
 
-**Lịch đề xuất** — 12–21/12/2026, khoảng 3–4 giờ làm việc chủ động mỗi ngày. Nếu bắt đầu vào ngày khác, dịch các mốc theo Ngày 1–10. Lịch dựa trên năm thẻ **NT204-Hệ thống, Tài liệu, Giữa kỳ, Deep Learning và Dataset** của đề cương đồ án, cùng bản tổng hợp công việc.
+**Lịch đề xuất** — 12–21/12/2026, khoảng 3–4 giờ làm việc chủ động mỗi ngày. Ngày 1 đã hoàn thành. Các ngày 2–10 là lịch tiếp tục sau giữa kỳ và có thể dịch theo tiến độ thực tế.
 
-## Phạm vi và đầu ra ngày 10
+## Tiến độ khi bắt đầu
 
-| Yêu cầu | Sản phẩm để kiểm tra |
-| --- | --- |
-| **Khảo sát chi tiết** | Báo cáo có phương pháp tìm tài liệu, sơ đồ phân loại và nội dung về DNN, LSTM, Transformer, GNN, DRL. Đọc sâu sáu công trình trong đề cương, bổ sung nguồn gốc cho LSTM và những luận điểm còn thiếu bằng chứng. |
-| **So sánh và hướng nghiên cứu** | Ma trận công trình và phần lập luận về dữ liệu phù hợp, chất lượng bằng chứng, độ trễ, triển khai và chặn nhầm. Mỗi hướng nghiên cứu tương lai đi kèm một phép kiểm chứng. |
-| **Thực nghiệm phát hiện** | DNN dạng MLP và Transformer dạng bảng gọn nhẹ phân loại `Benign/Attack` trên cùng tập con của CIC-IDS2017 Cleaned. Có notebook hoặc script, bảng chỉ số, biểu đồ và hướng dẫn tái lập. |
-| **Mô phỏng ngăn chặn** | Phát lại bản ghi đã chấm điểm trong Python để so sánh chính sách chỉ cảnh báo với chính sách chặn theo ngưỡng. Có bảng tỷ lệ chặn đúng/chặn nhầm, độ trễ xử lý, log và demo. |
+| Nội dung | Bằng chứng hiện có | Việc tiếp theo |
+| --- | --- | --- |
+| Khảo sát và phạm vi | Slide 2–8 đã trình bày bối cảnh, năm hướng DNN, LSTM, Transformer, GNN, DRL và sáu công trình theo nhóm nền tảng, IDS, IPS. | Dùng lại phần khảo sát để lập ma trận và phân tích bằng chứng, ưu tiên các mục còn thiếu về cách đánh giá và hạn chế. |
+| Thiết kế IDPS | Slide 9–11 chọn Dique làm tham chiếu và đề xuất chuỗi CIC-IDS2017 → tiền xử lý → DNN → quyết định Allow/Drop. Slide 12 đánh dấu khảo sát và thiết kế đã hoàn thành. | Chuyển sơ đồ thành pipeline, huấn luyện bộ phát hiện, phát lại điểm dự đoán và đo đầu ra. |
+| Dữ liệu | Đã kiểm kê tám Parquet. Tổng số 2.313.810 dòng, gồm 1.977.318 Benign và 336.492 Attack. Mỗi tệp có 77 cột đặc trưng và một cột `Label`. | Chọn phạm vi nhãn, kiểm tra tương thích của các cột cần dùng, tạo tập thực nghiệm và chia train/validation/test. [Log kiểm kê](report/Ngay_02_kiem_ke.txt) |
+| Ngày 1 | Đã lập đề cương, viết tổng quan và kiểm tra quyền truy cập sáu bài cùng danh mục dữ liệu. | Dùng báo cáo Ngày 1 làm nền cho báo cáo cuối kỳ. [Báo cáo Ngày 1](report/Ngay_01.md) |
 
-**Ba câu hỏi nghiên cứu.** RQ1 hỏi mỗi kiến trúc cần loại dữ liệu nào và đảm nhiệm phát hiện hay phản ứng. RQ2 hỏi MLP và Transformer khác nhau ra sao về khả năng phát hiện, báo động nhầm và độ trễ trên cùng dữ liệu. RQ3 hỏi việc dùng điểm phát hiện để chặn ảnh hưởng thế nào đến luồng tấn công và luồng hợp lệ.
+## Phạm vi thực nghiệm và câu hỏi nghiên cứu
 
-**Quyết định thực nghiệm.** Các tệp Parquet trong đề cương có hậu tố `no-metadata`. MLP và Transformer dạng bảng đều nhận cùng vector đặc trưng của một flow. Transformer xem mỗi đặc trưng là một phần tử đầu vào theo ý tưởng FT-Transformer. FlowTransformer trong bài khảo sát xử lý chuỗi flow, còn LSTM và GNN cần lần lượt dữ liệu có thứ tự hoặc quan hệ kết nối phù hợp. Ngày 5 có mốc chuyển sang Random Forest làm đối chứng nếu Transformer không chạy ổn với tài nguyên hiện có. Ghi đúng cặp mô hình thực tế trong báo cáo. [FT-Transformer, NeurIPS 2021](https://proceedings.neurips.cc/paper_files/paper/2021/hash/9d86d83f925f2149e9edb0ac3b49229c-Abstract.html), [Bài gốc FlowTransformer](https://arxiv.org/abs/2304.14746)
+- **Dữ liệu và mô hình.** Chọn bài toán nhị phân Benign/Attack trên các nhóm Benign, DoS và DDoS. DNN dạng MLP là bộ phát hiện chính. Random Forest là đối chứng học máy phù hợp với hướng so sánh ML và DL ở slide 9. Cả hai dùng cùng bản ghi, cột đầu vào và phân vùng dữ liệu. Transformer, GNN, LSTM và DRL tiếp tục được phân tích trong khảo sát. Các hướng có yêu cầu bổ sung về chuỗi, đồ thị hoặc môi trường phản ứng được bàn trong phần khả năng triển khai và hướng phát triển.
+- **Mô phỏng.** Dùng điểm do DNN sinh ra để chạy hai chế độ trên cùng bản ghi đã thu thập. Chế độ IDS cảnh báo khi đạt ngưỡng và cho qua mọi luồng. Chế độ IPS mô phỏng Drop khi đạt ngưỡng. Dique là tham chiếu kiến trúc. Chỉ số của bài Dique được trình bày kèm dữ liệu và cách đánh giá của bài.
+- **RQ1.** Các công trình đã khảo sát dùng dữ liệu gì, đảm nhiệm chức năng gì và chứng minh hiệu quả đến đâu?
+- **RQ2.** DNN và Random Forest khác nhau thế nào về khả năng phát hiện, FPR và độ trễ trên cùng tập test?
+- **RQ3.** Khi áp dụng chính sách Drop theo ngưỡng, tỷ lệ luồng tấn công bị chặn và tỷ lệ luồng hợp lệ bị chặn nhầm là bao nhiêu?
 
 ## Ngày 1 · 12/12 — Chốt phạm vi và sửa phần tổng quan
 
@@ -25,78 +29,77 @@
 
 **Tổng kết cuối ngày.** Có mục lục gắn ba RQ, bản nháp tổng quan, danh sách sáu bài kèm tình trạng truy cập, danh sách tệp dữ liệu và một bảng theo dõi. Ghi tên nguồn hoặc tệp còn thiếu để xử lý đầu Ngày 2.
 
-## Ngày 2 · 13/12 — Đọc nhóm bài nền, hoàn thiện DNN và LSTM, kiểm kê dữ liệu
+## Ngày 2 · 13/12 — Chốt tập dữ liệu và giao thức thực nghiệm
 
-1. Đọc bài survey ML/DL cho IDS/IPS IoT, bài DNN cho IDPS DoS và bài *Unknown, Atypical and Polymorphic Network Intrusion Detection*. Bổ sung một bài gốc cho mục LSTM/RNN, ưu tiên bài mô tả rõ loại đầu vào. Với mỗi bài, ghi mục tiêu, đầu vào, phương pháp, bộ dữ liệu, cách đánh giá, hạn chế và trang/bảng chứa bằng chứng. Phân biệt họ tấn công vắng mặt khi huấn luyện với khẳng định về zero-day ngoài thực tế. [Survey IoT](https://ieeexplore.ieee.org/document/9941074), [Bài DNN-IDPS](https://ieeexplore.ieee.org/document/9851436), [Survey về tấn công chưa biết](https://doi.org/10.1109/TNSM.2023.3298533), [Bài gốc RNN-IDS](https://doi.org/10.1109/ACCESS.2017.2762418)
-2. Viết mục DNN và LSTM còn trống trong đề cương. Với DNN, mô tả vector flow đi qua MLP để sinh điểm tấn công. Với LSTM, mô tả cách tổ chức một chuỗi dữ liệu có thứ tự, đầu ra và chi phí tích lũy cửa sổ. Sửa cách diễn đạt trong thẻ **Deep Learning** về số tầng bằng cách gắn hiệu năng với dữ liệu và kết quả kiểm chứng.
-3. Đọc schema và đếm nhãn từng tệp Parquet. Bổ sung các ô Attack đang trống trong bảng. Từ số liệu liệt kê trong Docs, tổng kiểm tra là **2.313.810 dòng, 1.977.318 Benign, 336.492 Attack (~14,54%)**. Xác nhận lại từ tệp, đếm cột đầu vào riêng với cột nhãn và ghi phiên bản nguồn. [Bản CIC-IDS2017 Cleaned trong đề cương](https://www.kaggle.com/datasets/dhoogla/cicids2017)
+1. Dùng trực tiếp kết quả kiểm kê. Chọn `Benign-Monday`, `DoS-Wednesday` và `DDoS-Friday`. Giữ nhãn `Benign`, bốn nhãn DoS (Hulk, GoldenEye, slowloris, Slowhttptest) và `DDoS`. Ghi riêng số mẫu bị loại theo phạm vi, gồm Heartbleed trong tệp Wednesday. Giữ nhãn gốc để tính recall theo từng nhóm sau này.
+2. Kiểm tra tên và kiểu cột trên ba tệp, báo cáo tỷ lệ thiếu/vô hạn, giá trị bất thường và số bản ghi có cùng bộ đặc trưng nhưng khác nhãn. Ghi phiên bản CIC-IDS2017 Cleaned và xác định các cột dùng làm đầu vào. Đưa `Label`, tên tệp và mã định danh vào dữ liệu đối chiếu hoặc loại khỏi đầu vào mô hình.
+3. Chốt DNN dạng MLP, Random Forest, tiêu chí chọn ngưỡng trên validation và hai chế độ mô phỏng. Nếu thời gian chạy hạn chế, đặt trước kích thước tập thử khoảng 100.000–150.000 luồng, ghi seed và phân bố nhãn trước/sau khi lấy mẫu. Dùng ghi chú ba bài nền để bổ sung liên hệ với đề tài vào ma trận. Ghi những kết luận hoặc số bảng vẫn cần kiểm chứng ở lần rà khảo sát cuối.
 
-**Tổng kết cuối ngày.** Có bốn phiếu đọc, hai mục DNN/LSTM đã viết thành đoạn, bảng thống kê tám tệp ghi rõ nguồn và số nhãn thực đo. Nếu một tệp chưa đọc được, ghi trạng thái và dùng các tệp đã xác minh cho pipeline ngày sau.
+**Tổng kết cuối ngày.** Có bảng nhãn giữ/loại và số mẫu, bảng rà cột, quyết định dùng đầy đủ hay lấy mẫu và bản mô tả giao thức đối chứng. Nhóm biết chính xác tệp và nhãn nào sẽ đi vào pipeline Ngày 3.
 
-## Ngày 3 · 14/12 — Hoàn thiện khung survey và khóa dữ liệu thử nghiệm
+## Ngày 3 · 14/12 — Tạo phân vùng và pipeline tiền xử lý
 
-1. Đọc ba bài còn lại trong bộ sáu bài là E-GraphSAGE, FlowTransformer và nghiên cứu giảm thiểu Slow-rate DDoS bằng DRL/SDN. Với GNN xác định cạnh/nút và đối tượng được phân loại. Với Transformer xác định một phần tử đầu vào đại diện cho gì. Với DRL ghi vai trò của bộ phát hiện, chính sách phản ứng và cách bài đánh giá tác động tới lưu lượng hợp lệ ở mức khái niệm. [E-GraphSAGE](https://doi.org/10.1109/NOMS54207.2022.9789878), [FlowTransformer](https://arxiv.org/abs/2304.14746), [Nghiên cứu DRL/SDN](https://www.sciencedirect.com/science/article/pii/S1084804522000960)
-2. Lập bảng với mỗi dòng là một công trình hoặc một lượt đánh giá. Cột gồm mục tiêu IDS/IPS, đầu vào, kiến trúc, nguồn dữ liệu, split, baseline, chỉ số, chi phí, cơ chế phản ứng và hạn chế. Ghi “không báo cáo” ở trường thiếu. Mở rộng từ sáu bài nòng cốt bằng hai truy vấn `"network intrusion detection" AND (DNN OR LSTM OR Transformer OR GNN)` và `"intrusion prevention" AND ("deep learning" OR "reinforcement learning")`. Chọn công trình có dữ liệu/phương pháp đánh giá rõ, ưu tiên nguồn gốc và bổ sung bài khi thiếu bằng chứng cho một nhóm. Lưu truy vấn, ngày tìm, số bài đã sàng lọc và lý do chọn hoặc loại.
-3. Chốt bài toán nhị phân với các nhóm chính **Benign, DoS, DDoS**, cân nhắc thêm PortScan nếu đủ tài nguyên. Dùng bốn tệp Monday, DoS-Wednesday, DDoS-Friday và Portscan-Friday nếu chọn PortScan. Lọc các nhãn ngoài phạm vi khỏi thực nghiệm chính và công bố số lượng. Gộp DoS theo họ để đọc kết quả nhưng giữ tên nhãn gốc cho phân tích lỗi. Nếu cần thu nhỏ, lấy khoảng 100.000–150.000 flow theo tỷ lệ nhãn của tập con với seed cố định. Ưu tiên giảm dữ liệu train nếu đã khóa validation/test. [Nguồn CIC-IDS2017](https://www.unb.ca/cic/datasets/ids-2017.html), [Nghiên cứu kiểm tra chất lượng CIC-IDS2017](https://intrusion-detection.distrinet-research.be/WTMC2021/)
-4. Tạo các phân vùng khoảng **70/15/15**. Với bản không có mốc thời gian tin cậy, dùng chia có phân tầng gần đúng và gom vector đặc trưng trùng hệt về cùng phân vùng. Bỏ nhãn, tên tệp, ID và metadata khỏi đầu vào mô hình. Lưu chỉ mục/seed, danh sách cột, số mẫu và tỷ lệ lớp từng tập. Chỉ học phép biến đổi và trọng số lớp từ train. Giữ validation/test theo phân bố tự nhiên của tập con. Ghi giới hạn khi dùng split trong cùng benchmark.
+1. Tạo các phân vùng khoảng 70% train, 15% validation và 15% test. Với tệp thiếu thông tin thời gian tin cậy, dùng chia có phân tầng gần đúng theo nhãn gốc và gom các vector đặc trưng trùng hệt vào cùng phân vùng. Lưu seed, định danh bản ghi và phân bố nhãn từng tập. Kiểm tra giao nhau của định danh và vector đặc trưng giữa các tập.
+2. Viết bước xử lý giá trị thiếu/vô hạn và chuẩn hóa cho MLP. Học các tham số biến đổi từ train, sau đó dùng lại cho validation/test. Random Forest dùng cùng cột và quy tắc xử lý thiếu với MLP. Ghi trong cấu hình phép chuẩn hóa mà mỗi mô hình dùng. Lưu bộ tiền xử lý để chạy lại lúc đánh giá.
+3. Chạy thử đọc, tiền xử lý và tạo một batch hoặc lô dữ liệu mẫu. Kiểm tra số dòng đầu ra khớp nhãn và tập validation/test được giữ theo phân bố gốc của tập thực nghiệm đã chốt.
 
-**Tổng kết cuối ngày.** Hoàn thành phiếu đọc của sáu bài trong Docs và bài bổ sung, có ma trận nháp, bảng tập con, cấu hình split tái lập và xác nhận không có vector trùng hệt giữa các phân vùng. Chốt validation/test để dùng cho cả hai mô hình.
+**Tổng kết cuối ngày.** Có mã tiền xử lý chạy được, cấu hình phân vùng cố định, bảng đếm nhãn từng tập và kết quả kiểm tra rò rỉ do bản ghi trùng. Hai mô hình có thể đọc đúng cùng phân vùng.
 
-## Ngày 4 · 15/12 — Chạy DNN làm mốc so sánh
+## Ngày 4 · 15/12 — Huấn luyện DNN và dựng đối chứng ML
 
-1. Viết notebook hoặc script đọc đúng split, xử lý giá trị thiếu/vô hạn, chuẩn hóa cột số và lưu bộ tiền xử lý. Chạy thử chu trình train → validation trên tập train nhỏ để bắt lỗi schema, kích thước đầu vào và xuất tệp.
-2. Huấn luyện MLP, có thể khởi đầu với các tầng 128–64–32 và dừng sớm theo validation. Chạy cấu hình cơ bản trước. Nếu recall nhóm hiếm thấp, thử thêm một cấu hình có trọng số lớp từ train và ghi lý do lựa chọn bằng kết quả validation.
-3. Xuất điểm dự đoán validation, checkpoint, cấu hình, thời gian huấn luyện và bảng chỉ số nháp. Vẽ sơ đồ pipeline dùng chung. Chuẩn bị hàm đánh giá để mô hình Ngày 5 dùng lại.
+1. Chạy MLP nhị phân trên một phần nhỏ của train để kiểm tra đầu vào và đầu ra. Sau đó huấn luyện với phân vùng đã chốt. Có thể bắt đầu với ba tầng ẩn 128–64–32, dùng early stopping trên validation và ghi lại cấu hình.
+2. Huấn luyện Random Forest với cùng bản ghi và đặc trưng. Chạy cấu hình gọn để có kết quả đối chứng sớm. Giới hạn số lượt thử cấu hình để đủ thời gian khóa ngưỡng Ngày 5.
+3. Lưu mô hình, seed, thời gian huấn luyện, phiên bản thư viện và điểm dự đoán validation của cả hai. Tải lại mô hình và đối chiếu dự đoán trên một lô đã lưu.
 
-**Tổng kết cuối ngày.** MLP chạy từ dữ liệu đến kết quả validation. Có checkpoint, bộ tiền xử lý, log chạy và bảng AP, F1, FPR, recall theo họ kèm số mẫu. Có thể tải checkpoint để dự đoán lại trên vài dòng đã lưu.
+**Tổng kết cuối ngày.** Có hai mô hình chạy đến validation, tệp mô hình đã lưu, điểm validation và nhật ký cấu hình. Nếu tài nguyên hạn chế, ghi thời gian và kích thước tập train mà cả hai có thể chạy được.
 
-## Ngày 5 · 16/12 — Chạy mô hình thứ hai và chốt cấu hình
+## Ngày 5 · 16/12 — So sánh trên validation và chốt ngưỡng
 
-1. Chạy Transformer dạng bảng gọn trên cùng bản ghi, đặc trưng và split. Dùng một cấu hình nhỏ, thử trên ít mẫu để kiểm tra đầu vào/ràng buộc bộ nhớ, rồi chạy tập train đã chốt. Ghi kiến trúc, số tham số và thời gian. Dùng cùng tiêu chí chọn cấu hình trên validation.
-2. **Mốc quyết định sau khoảng hai giờ.** Nếu Transformer vẫn lỗi hoặc không thể chạy đến validation, chuyển sang Random Forest, sử dụng cùng tập dữ liệu, đặc trưng và quy tắc đánh giá. Nếu cần thu nhỏ tập train cho phần đối chứng chính, áp dụng cùng tập train mới cho cả hai mô hình. Báo cáo trung thực phương án đã dùng.
-3. Chốt mỗi mô hình với ngưỡng chọn từ validation. Ghi ngưỡng tối ưu F1 và một điểm vận hành chung theo ngân sách báo động nhầm, chẳng hạn **FPR validation ≤ 1%**. Ở điểm vận hành, chọn ngưỡng có recall cao nhất trong ngân sách và báo cáo nếu chỉ có ngưỡng vô hiệu hóa cảnh báo đạt điều kiện. Chọn mô hình demo bằng kết quả validation ở điểm vận hành đó. Lưu ngưỡng và quy tắc mô phỏng trước khi chấm test.
+1. So sánh F1, FPR, AP và recall từng nhóm trên validation. Nếu cần tinh chỉnh, ưu tiên thử một thay đổi có mục đích rõ, chẳng hạn trọng số lớp tính từ train. Ghi cấu hình thử và lý do giữ cấu hình cuối.
+2. Chốt ngưỡng cho từng mô hình theo cùng quy tắc. Có thể báo cáo một ngưỡng tối ưu F1 và một ngưỡng tối đa recall trong ngân sách **FPR validation ≤ 1%**. Mức 1% là lựa chọn minh họa của đồ án. Ghi ngưỡng, recall và FPR thực đo, kể cả khi ngân sách dẫn tới rất ít cảnh báo.
+3. Khóa mô hình, ngưỡng cho chế độ IDS/IPS và quy tắc mô phỏng trước khi xem test. Chọn điểm vận hành của DNN cho demo. Lưu cấu hình để dùng nguyên khi chấm tập test.
 
-**Tổng kết cuối ngày.** Có hai mô hình hoạt động, bảng so sánh validation, ngưỡng và cấu hình đã khóa. Có ghi nhận thời gian chạy và lý do chọn phương án dự phòng nếu dùng.
+**Tổng kết cuối ngày.** Có bảng validation, hai cấu hình đã khóa và ngưỡng DNN dùng cho mô phỏng. Có thể tái tạo quyết định chọn ngưỡng từ tệp điểm validation.
 
-## Ngày 6 · 17/12 — Chấm test, đo độ trễ và phân tích lỗi
+## Ngày 6 · 17/12 — Chấm test và đo độ trễ phát hiện
 
-1. Dùng các cấu hình đã khóa để chấm cùng tập test. Xuất confusion matrix, accuracy, precision, recall, F1, FPR, ROC-AUC, AP và đường PR. Ghi tỷ lệ Attack của tập test ngay cạnh AP. Báo cáo recall theo họ kèm số mẫu và số lọt phát hiện. Giải thích hạn chế của accuracy trong dữ liệu lệch lớp bằng ví dụ từ kết quả thực đo.
-2. Đo suy luận trên cùng máy và cùng batch size, ưu tiên batch 1 cho kịch bản từng flow. Làm nóng, ghi phần cứng, số lượt đo, p50/p95 và các bước được tính. Thời gian chờ thu thập đặc trưng hoặc kết thúc flow thuộc phạm vi đánh giá triển khai sau này.
-3. Đọc mẫu FN theo họ và FP trên Benign, mô tả đặc điểm quan sát được. Kiểm tra số liệu từ bảng khớp confusion matrix. Xuất điểm, ID bản ghi và nhãn đối chiếu để dùng trong mô phỏng. Nếu kết quả bất thường, kiểm tra nhầm cột nhãn hoặc trùng dữ liệu trước khi viết diễn giải.
+1. Chạy hai mô hình trên cùng tập test với cấu hình đã khóa. Xuất confusion matrix, precision, recall, F1, FPR, ROC-AUC, AP và đường Precision–Recall. Ghi số mẫu, tỷ lệ Attack và recall theo nhãn gốc để nhìn nhóm bị bỏ sót.
+2. Đo suy luận trên cùng máy với batch size 1, sau lượt làm nóng. Ghi p50/p95, số lượt đo và công đoạn được tính. Với đầu vào là flow đã có sẵn, ghi độ trễ của mô hình theo điều kiện đo này.
+3. Xuất mã luồng, điểm DNN và nhãn thật cho Ngày 7. Đối chiếu tổng mẫu với confusion matrix, kiểm tra metric và phân tích một vài trường hợp FP/FN có căn cứ từ đặc trưng hoặc nhóm nhãn.
 
-**Tổng kết cuối ngày.** Có bảng test chính thức, biểu đồ ROC/PR, confusion matrix, bảng độ trễ, phân tích FP/FN và tệp điểm dự đoán của mô hình demo. Mỗi bảng ghi phiên bản dữ liệu, tập sử dụng, số mẫu, seed và ngưỡng liên quan.
+**Tổng kết cuối ngày.** Có bảng so sánh DNN/Random Forest trên test, biểu đồ, độ trễ và tệp điểm DNN để chạy mô phỏng. Bảng ghi rõ ngưỡng và điều kiện đo.
 
-## Ngày 7 · 18/12 — Mô phỏng ngăn chặn và tạo demo
+## Ngày 7 · 18/12 — Mô phỏng hai chế độ IDS và IPS
 
-1. Viết trình phát lại bản ghi theo thứ tự mô phỏng cố định có seed. Mỗi bản ghi chứa ID, thời điểm giả lập và điểm dự đoán. Dùng cùng một tập điểm và cùng ngưỡng cho **P0** ghi cảnh báo và cho qua, **P1** ghi quyết định chặn flow khi điểm đạt ngưỡng. Tra nhãn thật sau khi chính sách đã ra quyết định để tính chỉ số.
-2. Kiểm tra bằng bốn bản ghi giả với ngưỡng 0,80. Dùng 0,30 cho một flow hợp lệ được cho qua, 0,80 cho một flow tấn công ở đúng ngưỡng, 0,94 cho một flow tấn công trên ngưỡng và 0,85 cho một flow hợp lệ bị chấm điểm cao. Kết quả dự kiến của P0 là 3 cảnh báo, 0 chặn. P1 chặn 2/2 flow tấn công và chặn nhầm 1/2 flow hợp lệ trong kịch bản kiểm tra logic này. Nếu đủ thời gian, thêm chặn nguồn tạm thời với mã định danh nguồn giả và kiểm tra flow tới đúng lúc hết hạn.
-3. Chạy trên điểm đầu ra của mô hình. Lưu log gồm `event_id`, thời gian mô phỏng, điểm, ngưỡng, chính sách, quyết định và lý do. Đo số cảnh báo/số quyết định chặn, **flow tấn công bị chặn / tổng flow tấn công**, **flow hợp lệ bị chặn / tổng flow hợp lệ**, p95 xử lý từng bản ghi. Ghi rõ có tính khâu suy luận hay chỉ tính quyết định từ điểm có sẵn. Mô tả đây là kết quả mô phỏng theo bản ghi flow.
+1. Viết trình phát lại bản ghi theo thứ tự cố định. Chế độ IDS ghi cảnh báo khi điểm đạt ngưỡng và cho qua tất cả. Chế độ IPS mô phỏng Drop khi điểm đạt ngưỡng. Hai chế độ nhận cùng một chuỗi điểm đã lưu. Dùng nhãn thật sau quyết định để chấm kết quả.
+2. Kiểm tra luồng có điểm dưới, bằng và trên ngưỡng bằng một kịch bản nhỏ. Có một ca luồng hợp lệ bị Drop để minh họa chặn nhầm. Sau kiểm tra logic, chạy trên toàn bộ điểm DNN của tập test đã chốt.
+3. Lưu mã luồng, điểm, ngưỡng, chế độ và hành động. Báo cáo số cảnh báo, số Drop, tỷ lệ Attack bị Drop, tỷ lệ Benign bị Drop và p95 thời gian ra quyết định từ điểm có sẵn. Với Drop theo ngưỡng trên từng luồng, hai tỷ lệ ở chế độ IPS phải khớp recall và FPR của DNN tại cùng ngưỡng. Dùng đối chiếu này để kiểm tra demo.
 
-**Tổng kết cuối ngày.** Có code chạy được, log của cùng một kịch bản cho P0/P1, bảng tác động và demo ngắn. P0 cho qua mọi flow, còn P1 có log kiểm chứng tại ngưỡng và cho trường hợp chặn nhầm.
+**Tổng kết cuối ngày.** Có mã mô phỏng chạy lại được, log hai chế độ, bảng kết quả từ tập test và demo có tình huống chặn nhầm. Nhóm phân biệt được thời gian suy luận ở Ngày 6 với thời gian ra quyết định ở Ngày 7.
 
-## Ngày 8 · 19/12 — Viết phân tích so sánh và hướng nghiên cứu
+## Ngày 8 · 19/12 — Hoàn thiện ma trận khảo sát và thảo luận
 
-1. Hoàn thành sơ đồ phân loại theo biểu diễn dữ liệu, cách học và vai trò IDS/IPS. Viết phân tích năm nhóm kiến trúc. Với mỗi nhóm, nêu một lợi thế, một hạn chế, điều kiện để lợi thế có ý nghĩa và trích dẫn. Đối chiếu bằng số chỉ khi bộ dữ liệu, split, nhãn và cách tính chỉ số tương thích.
-2. Dùng kết quả của nhóm để trả lời RQ2/RQ3. Nêu mô hình nào phát hiện tốt hơn trong thiết lập đã đo, nhóm nào nhiều FN, đổi lại thời gian suy luận và chặn nhầm ra sao. Với phần survey, dùng bài về tấn công chưa biết để kiểm tra xem các nghiên cứu còn lại thực sự đánh giá tình huống nào.
-3. Viết 3 hướng phát triển từ hạn chế quan sát được. **Họ tấn công chưa thấy:** giữ một họ ngoài train và đo recall họ đó. **Khả năng chuyển sang môi trường mới:** thử split theo ngày hoặc một bộ dữ liệu khác với đặc trưng tương thích và đo thay đổi FPR/recall. **Vận hành IPS:** xác thực đặc trưng có sẵn lúc quyết định và đo độ trễ quyết định, lưu lượng hợp lệ bị ảnh hưởng.
+1. Tái sử dụng ba nhóm trong slide giữa kỳ. Với sáu công trình, thêm cột về dữ liệu/đơn vị dự đoán, vai trò IDS/IPS, giao thức đánh giá, kết quả, ưu điểm và hạn chế. Ghi “không báo cáo” nếu bài thiếu thông tin. Với nguồn chỉ có tóm tắt, giới hạn nhận định theo phần đã xác minh.
+2. Dùng kết quả thực nghiệm để trả lời RQ2–RQ3. Đối chiếu với Dique theo sự tương đồng về luồng xử lý phát hiện → phản ứng và ghi rõ khác biệt về benchmark, đơn vị đánh giá hoặc cơ chế phản ứng khi trình bày số liệu. Bổ sung nguồn LSTM có mô tả đơn vị thời gian nếu còn thiếu. [Corsini và cộng sự](https://arxiv.org/abs/2106.07961)
+3. Chọn hướng phát triển từ hạn chế quan sát được. Ví dụ, giữ một họ tấn công ngoài train để đo recall trên họ chưa thấy, kiểm tra mô hình trên thời đoạn hoặc mạng khác, hoặc đánh giá khả năng tích hợp điểm phát hiện vào một cơ chế phản ứng trong môi trường kiểm thử. Nêu phép đo và dữ liệu cần có cho từng hướng.
 
-**Tổng kết cuối ngày.** Có chương khảo sát và so sánh đầy đủ, ma trận có DOI hoặc liên kết nguồn, phần thảo luận kết nối ba RQ và ba đề xuất đi kèm phương án kiểm chứng.
+**Tổng kết cuối ngày.** Có ma trận sáu công trình có nguồn, phần phân tích ưu/nhược điểm, câu trả lời cho ba RQ và các hướng phát triển gắn với hạn chế cụ thể.
 
-## Ngày 9 · 20/12 — Ghép báo cáo và kiểm tra khả năng tái lập
+## Ngày 9 · 20/12 — Viết báo cáo cuối kỳ và kiểm tra khả năng tái lập
 
-1. Ghép bối cảnh, survey, kết quả và kết luận thành bản hoàn chỉnh. Thêm hình kiến trúc, bảng thống kê nhãn, bảng hai mô hình, bảng IPS và một trích đoạn log. Đánh số bảng/hình và thống nhất trích dẫn theo mẫu môn học, hoặc IEEE nếu chưa có mẫu.
-2. Viết README ngắn với nguồn dữ liệu, thư viện, phiên bản, thứ tự chạy và vị trí tệp kết quả. Chạy lại quy trình từ checkpoint và split đã lưu, đối chiếu số liệu xuất ra với bảng báo cáo. Chạy lại huấn luyện nếu kịp và ghi thời gian cùng biến động nếu có.
-3. Soạn slide ngắn nếu cần bảo vệ. Đi theo thứ tự câu hỏi nghiên cứu, khảo sát, dữ liệu, so sánh, mô phỏng, hạn chế và hướng phát triển. Chuẩn bị ảnh chụp hoặc bản ghi demo dự phòng.
+1. Ghép tổng quan đã có, phương pháp khảo sát, ma trận, thực nghiệm và thảo luận. Thêm sơ đồ IDPS cuối cùng, bảng nhãn, bảng kết quả hai mô hình và một ví dụ log IDS/IPS. Ghi tỷ lệ theo đúng mẫu số và trích nguồn theo mẫu môn học.
+2. Viết hướng dẫn lấy đúng bản dữ liệu, thư viện và thứ tự chạy. Chạy lại tiền xử lý, đánh giá và demo từ cấu hình hoặc mô hình đã lưu. Đối chiếu bảng sinh ra với bản thảo, đặc biệt ở ngưỡng, tên tập và số mẫu.
+3. Nếu có phần bảo vệ, tái sử dụng slide mở đầu và khảo sát giữa kỳ. Thay phần “Hướng thực nghiệm” bằng giao thức đã chạy, kết quả test, demo và giới hạn. Chuẩn bị ảnh hoặc bản ghi demo dự phòng.
 
-**Tổng kết cuối ngày.** Có bản báo cáo đầy đủ để rà lần cuối, phụ lục/README tái lập, bằng chứng chạy lại từ checkpoint và slide hoặc bản demo dự phòng nếu cần trình bày.
+**Tổng kết cuối ngày.** Có bản báo cáo đầy đủ, hướng dẫn tái lập, bảng/biểu đồ khớp kết quả chạy lại và bản trình bày cập nhật nếu môn học yêu cầu.
 
-## Ngày 10 · 21/12 — Rà số liệu, tập demo và đóng gói nộp
+## Ngày 10 · 21/12 — Rà yêu cầu giảng viên và đóng gói nộp
 
-1. Đối chiếu từng yêu cầu trong thẻ NT204-Hệ thống với mục và minh chứng tương ứng trong báo cáo. Rà số liệu, trích dẫn, nhãn trục, số mẫu theo họ, ngưỡng, phiên bản dữ liệu và giới hạn của mô phỏng.
-2. Chạy thử demo từ đầu. Tập trả lời ba câu hỏi phản biện về lựa chọn DNN/Transformer hoặc đối chứng dự phòng, cách tránh rò rỉ và cách đo chặn nhầm. Chuẩn bị một ví dụ log cho từng chính sách để trình bày nhanh.
-3. Xuất bản báo cáo cuối, gom notebook/script, README, cấu hình, bảng/biểu đồ, log và slide nếu cần. Mở lại file sau khi đóng gói, kiểm tra các đường dẫn chạy tương đối và thử đọc các kết quả đã xuất.
+1. Đối chiếu ba yêu cầu với minh chứng tương ứng. Khảo sát có nguồn và phương pháp chọn bài. So sánh có ưu/nhược và hướng tương lai. Thực nghiệm có giao thức, bảng test và mô phỏng IDS/IPS.
+2. Rà số liệu, trích dẫn và giới hạn. Chạy lại demo cho một luồng tấn công và một luồng hợp lệ. Chuẩn bị giải thích lựa chọn DNN, cách ngăn rò rỉ giữa phân vùng và cách tính tỷ lệ chặn nhầm.
+3. Đóng gói báo cáo, mã, cấu hình, log, kết quả, hướng dẫn chạy và slide nếu yêu cầu. Mở lại các tệp trong gói để kiểm tra đường dẫn, biểu đồ và khả năng đọc.
 
-**Tổng kết cuối ngày.** Có gói nộp đọc được, báo cáo trả lời đủ RQ1–RQ3, hai mô hình có kết quả đối chứng và demo mô phỏng chạy lại được. Mỗi kết luận chính trong báo cáo truy được về một bài báo, một bảng đo hoặc một kịch bản demo.
+**Tổng kết cuối ngày.** Có bộ nộp gồm báo cáo trả lời ba RQ, kết quả hai mô hình trên cùng test và demo IDS/IPS tái lập được. Mỗi kết luận chính có thể truy về bài báo, kết quả đánh giá hoặc log mô phỏng.
 
 ## Mẫu ghi tổng kết hằng ngày
 

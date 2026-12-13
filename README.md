@@ -6,6 +6,7 @@
 | --- | --- |
 | [Kế hoạch 10 ngày](Ke_hoach_10_ngay_NT204_IDPS.md) | Lịch thực hiện hiện tại, đầu ra từng ngày và tiêu chí bàn giao. |
 
+
 ## Làm việc từ máy khác
 
 ```sh

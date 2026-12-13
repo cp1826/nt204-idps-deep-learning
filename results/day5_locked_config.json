@@ -1,0 +1,35 @@
+{
+  "threshold_selection_split": "validation",
+  "decision_rule": "p_attack >= threshold",
+  "primary_threshold_rule": "Max F1",
+  "models": {
+    "MLP": {
+      "checkpoint": "checkpoints/day4_mlp.joblib",
+      "sha256": "a574f6e8346b7c04ff64cf56012d3f61872893535696dabe75d4ecbcbfd66aa2",
+      "thresholds": {
+        "Max F1": 0.658966064453125,
+        "Max recall @ FPR <= 1%": 0.09329672902822495
+      }
+    },
+    "Random Forest": {
+      "checkpoint": "checkpoints/day4_rf.joblib",
+      "sha256": "7daccb963f34760cf7c19a398707a747113dc756cf4059fc89b08b8a4afa20bb",
+      "thresholds": {
+        "Max F1": 0.4747254476566554,
+        "Max recall @ FPR <= 1%": 0.04001220574564439
+      }
+    }
+  },
+  "demo": {
+    "model": "MLP",
+    "threshold_rule": "Max F1",
+    "IDS": {
+      "above_or_at_threshold": "Alert and Allow",
+      "below_threshold": "Allow"
+    },
+    "IPS": {
+      "above_or_at_threshold": "Drop",
+      "below_threshold": "Allow"
+    }
+  }
+}
