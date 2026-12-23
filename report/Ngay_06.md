@@ -2,7 +2,7 @@
 
 **Đồ án NT204 · Mốc Ngày 6 trong kế hoạch sau giữa kỳ**
 
-Đã chấm MLP và Random Forest trên **190.130 luồng test** với các ngưỡng khóa ở Ngày 5, đo độ trễ suy luận và rà các ca lỗi MLP tại ngưỡng demo. Ở ngưỡng Max F1, Random Forest đạt F1 **0,998417** và MLP đạt **0,991732**. Trong phép đo batch size 1, p95 của MLP là **0,0915 ms**, của Random Forest là **1,2011 ms**. [Kế hoạch Ngày 6](../Ke_hoach_10_ngay_NT204_IDPS.md#ngày-6--1712--chấm-test-và-đo-độ-trễ-phát-hiện) · [Báo cáo Ngày 5](Ngay_05.md)
+Đã chấm MLP và Random Forest trên **190.130 luồng test** với các ngưỡng khóa ở Ngày 5, đo độ trễ suy luận và rà các ca lỗi MLP tại ngưỡng demo. Ở ngưỡng Max F1, Random Forest đạt F1 **0,998417** và MLP đạt **0,991732**. Trong phép đo batch size 1, p95 của MLP là **0,0915 ms**, của Random Forest là **1,2011 ms**. [Kế hoạch Ngày 6](https://github.com/cp1826/nt204-idps-deep-learning/blob/35e3b6278b775c04e87f0db9ab0a9b03e9e21cc1/Ke_hoach_10_ngay_NT204_IDPS.md#ngày-6--1712--chấm-test-và-đo-độ-trễ-phát-hiện) · [Báo cáo Ngày 5](Ngay_05.md)
 
 ## 1. Chấm hai mô hình trên cùng tập test
 

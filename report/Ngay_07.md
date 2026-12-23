@@ -2,7 +2,7 @@
 
 **Đồ án NT204 · Mốc Ngày 7 trong kế hoạch sau giữa kỳ**
 
-Đã kiểm thử quy tắc quyết định rồi phát lại cùng **190.130 luồng test** cho hai chế độ. IDS cảnh báo **48.563** lần và cho qua toàn bộ luồng. IPS mô phỏng **48.563** lượt chặn, gồm **48.218** luồng Attack và **345** luồng Benign. Hai tỷ lệ chặn của IPS khớp với recall và FPR của MLP trên tập test Ngày 6. [Kế hoạch Ngày 7](../Ke_hoach_10_ngay_NT204_IDPS.md#ngày-7--1812--mô-phỏng-hai-chế-độ-ids-và-ips) · [Báo cáo Ngày 6](Ngay_06.md)
+Đã kiểm thử quy tắc quyết định rồi phát lại cùng **190.130 luồng test** cho hai chế độ. IDS cảnh báo **48.563** lần và cho qua toàn bộ luồng. IPS mô phỏng **48.563** lượt chặn, gồm **48.218** luồng Attack và **345** luồng Benign. Hai tỷ lệ chặn của IPS khớp với recall và FPR của MLP trên tập test Ngày 6. [Kế hoạch Ngày 7](https://github.com/cp1826/nt204-idps-deep-learning/blob/35e3b6278b775c04e87f0db9ab0a9b03e9e21cc1/Ke_hoach_10_ngay_NT204_IDPS.md#ngày-7--1812--mô-phỏng-hai-chế-độ-ids-và-ips) · [Báo cáo Ngày 6](Ngay_06.md)
 
 ## 1. Viết quy tắc quyết định và kiểm thử
 

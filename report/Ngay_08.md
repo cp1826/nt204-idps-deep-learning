@@ -2,14 +2,14 @@
 
 **Đồ án NT204 · Mốc Ngày 8 trong kế hoạch sau giữa kỳ**
 
-Đã quét ROC-AUC của 77 đặc trưng trên validation, huấn luyện lại Random Forest (RF) sau khi bỏ 14 cột IAT và kiểm thử RF trên toàn bộ ngày Friday. Bỏ IAT hầu như không làm thay đổi F1 trên validation. Khi chuyển sang ngày Friday với họ tấn công DDoS chưa xuất hiện trong train, RF đạt **F1 0,776798**, phát hiện **63,5251%** luồng DDoS và báo nhầm **0,0429%** luồng Benign. [Kế hoạch Ngày 8](../Ke_hoach_10_ngay_NT204_IDPS.md#ngày-8--1912--hoàn-thiện-ma-trận-khảo-sát-và-thảo-luận) · [Báo cáo Ngày 6](Ngay_06.md)
+Đã quét ROC-AUC của 77 đặc trưng trên validation, huấn luyện lại Random Forest (RF) sau khi bỏ 14 cột IAT và kiểm thử RF trên toàn bộ ngày Friday. Bỏ IAT hầu như không làm thay đổi F1 trên validation. Khi chuyển sang ngày Friday với họ tấn công DDoS chưa xuất hiện trong train, RF đạt **F1 0,776798**, phát hiện **63,5251%** luồng DDoS và báo nhầm **0,0429%** luồng Benign. [Kế hoạch Ngày 8](https://github.com/cp1826/nt204-idps-deep-learning/blob/35e3b6278b775c04e87f0db9ab0a9b03e9e21cc1/Ke_hoach_10_ngay_NT204_IDPS.md#ngày-8--1912--hoàn-thiện-ma-trận-khảo-sát-và-thảo-luận) · [Báo cáo Ngày 6](Ngay_06.md)
 
 Phần khảo sát trả lời **RQ1** bằng ma trận sáu công trình, phân tích ưu điểm và hạn chế theo giao thức đánh giá, cùng một nguồn bổ sung mô tả cách xây dựng chuỗi NetFlow cho LSTM. [Ma trận khảo sát và tổng hợp RQ1](../survey/ma_tran_khao_sat.md#tổng-hợp-cho-rq1) · [Nguồn bổ sung về LSTM](../survey/ma_tran_khao_sat.md#nguồn-bổ-sung-về-lstm)
 
 ## 1. Quét ROC-AUC của từng đặc trưng
 
 1. Đọc các hàng `split = 'validation'` trong `data/cicids2017_scope_split.parquet` và lấy danh sách đầu vào từ khóa `features` của `data/mlp_preprocessing.joblib`. Tập này có **189.845 luồng**, gồm **141.816 Benign** và **48.029 Attack**.
-2. Chuyển từng cột sang `float32` như đầu vào RF và tính `roc_auc_score(target, values)`. Xếp hạng theo `max(AUC, 1 − AUC)` để tính cả trường hợp giá trị thấp của đặc trưng gắn với Attack. Phép quét dùng trực tiếp giá trị của từng cột. [Tiền xử lý và danh sách đặc trưng](Ngay_03.md#3-chuẩn-hóa-đặc-trưng-cho-mlp) · [Mã huấn luyện RF](../experiment/train_rf.py)
+2. Chuyển từng cột sang `float32` như đầu vào RF và tính `roc_auc_score(target, values)`. Xếp hạng theo `max(AUC, 1 − AUC)` để tính cả trường hợp giá trị thấp của đặc trưng gắn với Attack. Phép quét dùng trực tiếp giá trị của từng cột. [Tiền xử lý và danh sách đặc trưng](archive/Ngay_03.md#3-chuẩn-hóa-đặc-trưng-cho-mlp) · [Mã huấn luyện RF](../experiment/train_rf.py)
 
 | Đặc trưng | ROC-AUC gốc | ROC-AUC sau khi xét hai chiều |
 | --- | ---: | ---: |
@@ -40,7 +40,7 @@ Phần khảo sát trả lời **RQ1** bằng ma trận sáu công trình, phân
 ## 3. Kiểm thử theo thứ tự ngày thu thập
 
 1. Giữ toàn bộ `DDoS-Friday` trong tập dữ liệu đã làm sạch làm test. Lấy train và validation từ các hàng đã gán tương ứng của `Benign-Monday` và `DoS-Wednesday`. Tập làm việc thiếu `Timestamp`, nên thứ tự thời gian được xác định ở cấp ngày thu thập.
-2. Loại khỏi train và validation mọi hàng có `group_id` xuất hiện trong test. Điều kiện này loại **3.695 luồng train** và **757 luồng validation**. `group_id` được tạo từ vector 77 đặc trưng ở Ngày 3. [Cách tạo nhóm](Ngay_03.md#2-chia-tập-theo-nhóm-đặc-trưng)
+2. Loại khỏi train và validation mọi hàng có `group_id` xuất hiện trong test. Điều kiện này loại **3.695 luồng train** và **757 luồng validation**. `group_id` được tạo từ vector 77 đặc trưng ở Ngày 3. [Cách tạo nhóm](archive/Ngay_03.md#2-chia-tập-theo-nhóm-đặc-trưng)
 3. Huấn luyện RF với **đủ 77 đặc trưng** và cấu hình ở mục 2. Chọn ngưỡng từ validation theo Max F1, đạt **F1 0,997220** tại ngưỡng **`0.51062271`** (làm tròn). Áp dụng ngưỡng này để chấm Friday.
 
 | Tập | Ngày thu thập | Tổng số luồng | Benign | Attack |

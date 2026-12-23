@@ -2,7 +2,7 @@
 
 **Đồ án NT204 · Mốc Ngày 4 trong kế hoạch sau giữa kỳ**
 
-Đã hoàn thành các đầu ra Ngày 4. MLP và Random Forest được huấn luyện trên cùng **884.990 luồng train**, dùng cùng danh sách **77 đặc trưng** và mỗi mô hình đã lưu **189.845 điểm dự đoán validation**. Hai mô hình đã được tải lại và đối chiếu dự đoán trên 256 luồng validation. [Kế hoạch Ngày 4](../Ke_hoach_10_ngay_NT204_IDPS.md#ngày-4--1512--huấn-luyện-dnn-và-dựng-đối-chứng-ml) · [Báo cáo Ngày 3](Ngay_03.md)
+Đã hoàn thành các đầu ra Ngày 4. MLP và Random Forest được huấn luyện trên cùng **884.990 luồng train**, dùng cùng danh sách **77 đặc trưng** và mỗi mô hình đã lưu **189.845 điểm dự đoán validation**. Hai mô hình đã được tải lại và đối chiếu dự đoán trên 256 luồng validation. [Kế hoạch Ngày 4](https://github.com/cp1826/nt204-idps-deep-learning/blob/35e3b6278b775c04e87f0db9ab0a9b03e9e21cc1/Ke_hoach_10_ngay_NT204_IDPS.md#ngày-4--1512--huấn-luyện-dnn-và-dựng-đối-chứng-ml) · [Báo cáo Ngày 3](archive/Ngay_03.md)
 
 ## 1. Đầu vào và lượt chạy thử MLP
 
@@ -107,4 +107,4 @@ print(f"OK: {len(p_attack)} validation scores, range=[{p_attack.min():.4f}, {p_a
 
 Hai tệp điểm đều có các cột `source_file`, `source_row`, `Label`, `target` và `p_attack`. Khi lập báo cáo, cả hai tệp được kiểm tra lại và khớp với validation gốc về định danh và nhãn. Mỗi tệp có 189.845 định danh duy nhất và toàn bộ điểm hữu hạn trong `[0, 1]`. Cả hai tệp mô hình đều đọc được với đúng 77 đặc trưng.
 
-Hai lượt huấn luyện sử dụng train và validation. Tệp điểm validation của hai mô hình là đầu vào Ngày 5 để so sánh F1, FPR, AP, recall theo nhóm tấn công và chốt ngưỡng. [Kế hoạch Ngày 5](../Ke_hoach_10_ngay_NT204_IDPS.md#ngày-5--1612--so-sánh-trên-validation-và-chốt-ngưỡng)
+Hai lượt huấn luyện sử dụng train và validation. Tệp điểm validation của hai mô hình là đầu vào Ngày 5 để so sánh F1, FPR, AP, recall theo nhóm tấn công và chốt ngưỡng. [Kế hoạch Ngày 5](https://github.com/cp1826/nt204-idps-deep-learning/blob/35e3b6278b775c04e87f0db9ab0a9b03e9e21cc1/Ke_hoach_10_ngay_NT204_IDPS.md#ngày-5--1612--so-sánh-trên-validation-và-chốt-ngưỡng)

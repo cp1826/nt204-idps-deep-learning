@@ -2,7 +2,7 @@
 
 **Đồ án NT204 · Mốc Ngày 5 trong kế hoạch sau giữa kỳ**
 
-Đã so sánh MLP và Random Forest trên **189.845 luồng validation**, tìm hai ngưỡng cho mỗi mô hình và lưu cấu hình dùng để chấm test. Cả hai mô hình dùng **Max F1** làm ngưỡng chính. Demo IDS/IPS dùng MLP với ngưỡng **`0.658966064453125`**. [Kế hoạch Ngày 5](../Ke_hoach_10_ngay_NT204_IDPS.md#ngày-5--1612--so-sánh-trên-validation-và-chốt-ngưỡng) · [Báo cáo Ngày 4](Ngay_04.md)
+Đã so sánh MLP và Random Forest trên **189.845 luồng validation**, tìm hai ngưỡng cho mỗi mô hình và lưu cấu hình dùng để chấm test. Cả hai mô hình dùng **Max F1** làm ngưỡng chính. Demo IDS/IPS dùng MLP với ngưỡng **`0.658966064453125`**. [Kế hoạch Ngày 5](https://github.com/cp1826/nt204-idps-deep-learning/blob/35e3b6278b775c04e87f0db9ab0a9b03e9e21cc1/Ke_hoach_10_ngay_NT204_IDPS.md#ngày-5--1612--so-sánh-trên-validation-và-chốt-ngưỡng) · [Báo cáo Ngày 4](Ngay_04.md)
 
 ## 1. So sánh hai mô hình ở ngưỡng 0,50
 
