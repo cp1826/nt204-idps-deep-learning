@@ -7,6 +7,7 @@
 | Tài liệu | Nội dung |
 | --- | --- |
 | [Kế hoạch 10 ngày](Ke_hoach_10_ngay_NT204_IDPS.md) | Giao thức thực nghiệm 8 tệp, đầu ra từng ngày và tiêu chí bàn giao. |
+| [Hướng dẫn tự chạy Ngày 1–3](report/Huong_dan_tai_lap_Ngay_01_03.md) | Cài môi trường, chuẩn bị dữ liệu, chạy các lệnh và đối chiếu đầu ra trên PowerShell. |
 | [Ngày 1 · Đợt 8 tệp](report/Ngay_01_full_scope.md) | Bối cảnh, đề cương RQ1–RQ4, sáu nguồn khảo sát và kết quả kiểm kê theo nhãn. |
 | [Ma trận khảo sát](survey/ma_tran_khao_sat.md) | Sáu công trình theo nhóm nền tảng, IDS và IPS, cùng phần tổng hợp RQ1. |
 
