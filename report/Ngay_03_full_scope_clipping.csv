@@ -1,0 +1,265 @@
+split,source_file,label,feature,rows,lower,upper,min_before,max_before,below_lower,above_upper,changed_rows,min_after,max_after
+test,Benign-Monday-no-metadata.parquet,Benign,Fwd Header Length,68886,0,8480,-167770494,582324,1,65,66,0,8480
+test,Benign-Monday-no-metadata.parquet,Benign,Bwd Header Length,68886,0,12456,-83885181,568592,1,70,71,0,12456
+test,Benign-Monday-no-metadata.parquet,Benign,Fwd Seg Size Min,68886,0,44,-83885313,93,1,8,9,0,44
+test,Benign-Monday-no-metadata.parquet,Benign,Flow Duration,68886,0,,-1,119999915,4,0,4,0,119999915
+test,Botnet-Friday-no-metadata.parquet,Benign,Fwd Header Length,26179,0,8480,0,4340524,0,34,34,0,8480
+test,Botnet-Friday-no-metadata.parquet,Benign,Bwd Header Length,26179,0,12456,0,5634820,0,33,33,0,12456
+test,Botnet-Friday-no-metadata.parquet,Benign,Fwd Seg Size Min,26179,0,44,0,56,0,6,6,0,44
+test,Botnet-Friday-no-metadata.parquet,Benign,Flow Duration,26179,0,,-1,119999320,4,0,4,0,119999320
+test,Botnet-Friday-no-metadata.parquet,Bot,Fwd Header Length,218,0,8480,20,712,0,0,0,20,712
+test,Botnet-Friday-no-metadata.parquet,Bot,Bwd Header Length,218,0,12456,20,1612,0,0,0,20,1612
+test,Botnet-Friday-no-metadata.parquet,Bot,Fwd Seg Size Min,218,0,44,20,28,0,0,0,20,28
+test,Botnet-Friday-no-metadata.parquet,Bot,Flow Duration,218,0,,3,1060655,0,0,0,3,1060655
+test,Bruteforce-Tuesday-no-metadata.parquet,Benign,Fwd Header Length,56666,0,8480,-6442447920,3815468,2,62,64,0,8480
+test,Bruteforce-Tuesday-no-metadata.parquet,Benign,Bwd Header Length,56666,0,12456,-1073740992,5005340,1,73,74,0,12456
+test,Bruteforce-Tuesday-no-metadata.parquet,Benign,Fwd Seg Size Min,56666,0,44,-536870660,52,2,4,6,0,44
+test,Bruteforce-Tuesday-no-metadata.parquet,Benign,Flow Duration,56666,0,,-1,119999923,2,0,2,0,119999923
+test,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Fwd Header Length,841,0,8480,32,296,0,0,0,32,296
+test,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Bwd Header Length,841,0,12456,0,488,0,0,0,0,488
+test,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Fwd Seg Size Min,841,0,44,32,32,0,0,0,32,32
+test,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Flow Duration,841,0,,1,10780124,0,0,0,1,10780124
+test,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Fwd Header Length,474,0,8480,32,1092,0,0,0,32,1092
+test,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Bwd Header Length,474,0,12456,0,1356,0,0,0,0,1356
+test,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Fwd Seg Size Min,474,0,44,32,32,0,0,0,32,32
+test,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Flow Duration,474,0,,5,15277691,0,0,0,5,15277691
+test,DDoS-Friday-no-metadata.parquet,Benign,Fwd Header Length,13920,0,8480,0,39396,0,9,9,0,8480
+test,DDoS-Friday-no-metadata.parquet,Benign,Bwd Header Length,13920,0,12456,0,38712,0,8,8,0,12456
+test,DDoS-Friday-no-metadata.parquet,Benign,Fwd Seg Size Min,13920,0,44,0,44,0,0,0,0,44
+test,DDoS-Friday-no-metadata.parquet,Benign,Flow Duration,13920,0,,1,119993381,0,0,0,1,119993381
+test,DDoS-Friday-no-metadata.parquet,DDoS,Fwd Header Length,19537,0,8480,20,232,0,0,0,20,232
+test,DDoS-Friday-no-metadata.parquet,DDoS,Bwd Header Length,19537,0,12456,0,172,0,0,0,0,172
+test,DDoS-Friday-no-metadata.parquet,DDoS,Fwd Seg Size Min,19537,0,44,20,20,0,0,0,20,20
+test,DDoS-Friday-no-metadata.parquet,DDoS,Flow Duration,19537,0,,23,103116039,0,0,0,23,103116039
+test,DoS-Wednesday-no-metadata.parquet,Benign,Fwd Header Length,58763,0,8480,0,2289684,0,68,68,0,8480
+test,DoS-Wednesday-no-metadata.parquet,Benign,Bwd Header Length,58763,0,12456,0,3147772,0,66,66,0,12456
+test,DoS-Wednesday-no-metadata.parquet,Benign,Fwd Seg Size Min,58763,0,44,0,60,0,13,13,0,44
+test,DoS-Wednesday-no-metadata.parquet,Benign,Flow Duration,58763,0,,-1,119999950,6,0,6,0,119999950
+test,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Fwd Header Length,1536,0,8480,64,664,0,0,0,64,664
+test,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Bwd Header Length,1536,0,12456,0,296,0,0,0,0,296
+test,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Fwd Seg Size Min,1536,0,44,32,32,0,0,0,32,32
+test,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Flow Duration,1536,0,,874,119283792,0,0,0,874,119283792
+test,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Fwd Header Length,25891,0,8480,20,488,0,0,0,20,488
+test,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Bwd Header Length,25891,0,12456,0,296,0,0,0,0,296
+test,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Fwd Seg Size Min,25891,0,44,20,32,0,0,0,20,32
+test,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Flow Duration,25891,0,,2,119503416,0,0,0,2,119503416
+test,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Fwd Header Length,783,0,8480,32,744,0,0,0,32,744
+test,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Bwd Header Length,783,0,12456,0,400,0,0,0,0,400
+test,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Fwd Seg Size Min,783,0,44,20,40,0,0,0,20,40
+test,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Flow Duration,783,0,,48,119737325,0,0,0,48,119737325
+test,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Fwd Header Length,790,0,8480,32,536,0,0,0,32,536
+test,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Bwd Header Length,790,0,12456,0,360,0,0,0,0,360
+test,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Fwd Seg Size Min,790,0,44,32,40,0,0,0,32,40
+test,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Flow Duration,790,0,,7,119016177,0,0,0,7,119016177
+test,DoS-Wednesday-no-metadata.parquet,Heartbleed,Fwd Header Length,2,0,8480,89632,89664,0,2,2,8480,8480
+test,DoS-Wednesday-no-metadata.parquet,Heartbleed,Bwd Header Length,2,0,12456,66144,66208,0,2,2,12456,12456
+test,DoS-Wednesday-no-metadata.parquet,Heartbleed,Fwd Seg Size Min,2,0,44,32,32,0,0,0,32,32
+test,DoS-Wednesday-no-metadata.parquet,Heartbleed,Flow Duration,2,0,,119257653,119259012,0,0,0,119257653,119259012
+test,Infiltration-Thursday-no-metadata.parquet,Benign,Fwd Header Length,30923,0,8480,0,742984,0,39,39,0,8480
+test,Infiltration-Thursday-no-metadata.parquet,Benign,Bwd Header Length,30923,0,12456,0,1425704,0,43,43,0,12456
+test,Infiltration-Thursday-no-metadata.parquet,Benign,Fwd Seg Size Min,30923,0,44,0,60,0,4,4,0,44
+test,Infiltration-Thursday-no-metadata.parquet,Benign,Flow Duration,30923,0,,-1,119999414,1,0,1,0,119999414
+test,Infiltration-Thursday-no-metadata.parquet,Infiltration,Fwd Header Length,2,0,8480,460,23140,0,1,1,460,8480
+test,Infiltration-Thursday-no-metadata.parquet,Infiltration,Bwd Header Length,2,0,12456,300,23140,0,1,1,300,12456
+test,Infiltration-Thursday-no-metadata.parquet,Infiltration,Fwd Seg Size Min,2,0,44,20,28,0,0,0,20,28
+test,Infiltration-Thursday-no-metadata.parquet,Infiltration,Flow Duration,2,0,,5005212,119382036,0,0,0,5005212,119382036
+test,Portscan-Friday-no-metadata.parquet,Benign,Fwd Header Length,17700,0,8480,0,31712,0,22,22,0,8480
+test,Portscan-Friday-no-metadata.parquet,Benign,Bwd Header Length,17700,0,12456,0,62728,0,21,21,0,12456
+test,Portscan-Friday-no-metadata.parquet,Benign,Fwd Seg Size Min,17700,0,44,0,60,0,3,3,0,44
+test,Portscan-Friday-no-metadata.parquet,Benign,Flow Duration,17700,0,,-1,119999949,3,0,3,0,119999949
+test,Portscan-Friday-no-metadata.parquet,PortScan,Fwd Header Length,285,0,8480,24,200,0,0,0,24,200
+test,Portscan-Friday-no-metadata.parquet,PortScan,Bwd Header Length,285,0,12456,0,232,0,0,0,0,232
+test,Portscan-Friday-no-metadata.parquet,PortScan,Fwd Seg Size Min,285,0,44,20,40,0,0,0,20,40
+test,Portscan-Friday-no-metadata.parquet,PortScan,Flow Duration,285,0,,1,117169685,0,0,0,1,117169685
+test,WebAttacks-Thursday-no-metadata.parquet,Benign,Fwd Header Length,23113,0,8480,0,4173072,0,29,29,0,8480
+test,WebAttacks-Thursday-no-metadata.parquet,Benign,Bwd Header Length,23113,0,12456,0,5413720,0,28,28,0,12456
+test,WebAttacks-Thursday-no-metadata.parquet,Benign,Fwd Seg Size Min,23113,0,44,0,56,0,2,2,0,44
+test,WebAttacks-Thursday-no-metadata.parquet,Benign,Flow Duration,23113,0,,-1,119999576,2,0,2,0,119999576
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Fwd Header Length,231,0,8480,32,6504,0,0,0,32,6504
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Bwd Header Length,231,0,12456,32,3400,0,0,0,32,3400
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Fwd Seg Size Min,231,0,44,32,32,0,0,0,32,32
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Flow Duration,231,0,,34,35248129,0,0,0,34,35248129
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Fwd Header Length,3,0,8480,136,168,0,0,0,136,168
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Bwd Header Length,3,0,12456,104,136,0,0,0,104,136
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Fwd Seg Size Min,3,0,44,32,32,0,0,0,32,32
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Flow Duration,3,0,,5005388,5069927,0,0,0,5005388,5069927
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Fwd Header Length,102,0,8480,64,6600,0,0,0,64,6600
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Bwd Header Length,102,0,12456,0,3400,0,0,0,0,3400
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Fwd Seg Size Min,102,0,44,32,32,0,0,0,32,32
+test,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Flow Duration,102,0,,315,69296712,0,0,0,315,69296712
+train,Benign-Monday-no-metadata.parquet,Benign,Fwd Header Length,321276,0,8480,-1929349973,4617240,17,300,317,0,8480
+train,Benign-Monday-no-metadata.parquet,Benign,Bwd Header Length,321276,0,12456,-167770490,5838440,12,323,335,0,12456
+train,Benign-Monday-no-metadata.parquet,Benign,Fwd Seg Size Min,321276,0,44,-83885313,126,17,42,59,0,44
+train,Benign-Monday-no-metadata.parquet,Benign,Flow Duration,321276,0,,-1,119999987,7,0,7,0,119999987
+train,Botnet-Friday-no-metadata.parquet,Benign,Fwd Header Length,122553,0,8480,0,4369484,0,151,151,0,8480
+train,Botnet-Friday-no-metadata.parquet,Benign,Bwd Header Length,122553,0,12456,0,5692040,0,159,159,0,12456
+train,Botnet-Friday-no-metadata.parquet,Benign,Fwd Seg Size Min,122553,0,44,0,56,0,28,28,0,44
+train,Botnet-Friday-no-metadata.parquet,Benign,Flow Duration,122553,0,,-12,119999993,4,0,4,0,119999993
+train,Botnet-Friday-no-metadata.parquet,Bot,Fwd Header Length,988,0,8480,20,792,0,0,0,20,792
+train,Botnet-Friday-no-metadata.parquet,Bot,Bwd Header Length,988,0,12456,20,1692,0,0,0,20,1692
+train,Botnet-Friday-no-metadata.parquet,Bot,Fwd Seg Size Min,988,0,44,20,32,0,0,0,20,32
+train,Botnet-Friday-no-metadata.parquet,Bot,Flow Duration,988,0,,1,61003896,0,0,0,1,61003896
+train,Bruteforce-Tuesday-no-metadata.parquet,Benign,Fwd Header Length,266801,0,8480,-32212234632,4225596,8,318,326,0,8480
+train,Bruteforce-Tuesday-no-metadata.parquet,Benign,Bwd Header Length,266801,0,12456,-1073741320,5521440,4,320,324,0,12456
+train,Bruteforce-Tuesday-no-metadata.parquet,Benign,Fwd Seg Size Min,266801,0,44,-536870661,138,8,54,62,0,44
+train,Bruteforce-Tuesday-no-metadata.parquet,Benign,Flow Duration,266801,0,,-4,119999977,11,0,11,0,119999977
+train,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Fwd Header Length,4171,0,8480,32,296,0,0,0,32,296
+train,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Bwd Header Length,4171,0,12456,0,488,0,0,0,0,488
+train,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Fwd Seg Size Min,4171,0,44,32,32,0,0,0,32,32
+train,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Flow Duration,4171,0,,1,10766732,0,0,0,1,10766732
+train,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Fwd Header Length,2252,0,8480,32,1124,0,0,0,32,1124
+train,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Bwd Header Length,2252,0,12456,0,1456,0,0,0,0,1456
+train,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Fwd Seg Size Min,2252,0,44,20,44,0,0,0,20,44
+train,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Flow Duration,2252,0,,1,119816717,0,0,0,1,119816717
+train,DDoS-Friday-no-metadata.parquet,Benign,Fwd Header Length,65306,0,8480,0,38652,0,43,43,0,8480
+train,DDoS-Friday-no-metadata.parquet,Benign,Bwd Header Length,65306,0,12456,0,58852,0,41,41,0,12456
+train,DDoS-Friday-no-metadata.parquet,Benign,Fwd Seg Size Min,65306,0,44,0,44,0,0,0,0,44
+train,DDoS-Friday-no-metadata.parquet,Benign,Flow Duration,65306,0,,-1,119999937,2,0,2,0,119999937
+train,DDoS-Friday-no-metadata.parquet,DDoS,Fwd Header Length,89207,0,8480,20,212,0,0,0,20,212
+train,DDoS-Friday-no-metadata.parquet,DDoS,Bwd Header Length,89207,0,12456,0,172,0,0,0,0,172
+train,DDoS-Friday-no-metadata.parquet,DDoS,Fwd Seg Size Min,89207,0,44,20,20,0,0,0,20,20
+train,DDoS-Friday-no-metadata.parquet,DDoS,Flow Duration,89207,0,,1,103941558,0,0,0,1,103941558
+train,DoS-Wednesday-no-metadata.parquet,Benign,Fwd Header Length,273815,0,8480,-11,4290372,1,338,339,0,8480
+train,DoS-Wednesday-no-metadata.parquet,Benign,Bwd Header Length,273815,0,12456,0,5447060,0,325,325,0,12456
+train,DoS-Wednesday-no-metadata.parquet,Benign,Fwd Seg Size Min,273815,0,44,-1,60,1,87,88,0,44
+train,DoS-Wednesday-no-metadata.parquet,Benign,Flow Duration,273815,0,,-1,119999998,12,0,12,0,119999998
+train,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Fwd Header Length,7157,0,8480,64,696,0,0,0,64,696
+train,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Bwd Header Length,7157,0,12456,0,304,0,0,0,0,304
+train,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Fwd Seg Size Min,7157,0,44,32,40,0,0,0,32,40
+train,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Flow Duration,7157,0,,649,119634581,0,0,0,649,119634581
+train,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Fwd Header Length,120812,0,8480,20,520,0,0,0,20,520
+train,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Bwd Header Length,120812,0,12456,0,360,0,0,0,0,360
+train,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Fwd Seg Size Min,120812,0,44,20,32,0,0,0,20,32
+train,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Flow Duration,120812,0,,1,119610756,0,0,0,1,119610756
+train,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Fwd Header Length,3700,0,8480,32,664,0,0,0,32,664
+train,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Bwd Header Length,3700,0,12456,0,168,0,0,0,0,168
+train,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Fwd Seg Size Min,3700,0,44,20,40,0,0,0,20,40
+train,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Flow Duration,3700,0,,1,119800736,0,0,0,1,119800736
+train,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Fwd Header Length,3772,0,8480,32,536,0,0,0,32,536
+train,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Bwd Header Length,3772,0,12456,0,360,0,0,0,0,360
+train,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Fwd Seg Size Min,3772,0,44,20,40,0,0,0,20,40
+train,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Flow Duration,3772,0,,2,119046064,0,0,0,2,119046064
+train,DoS-Wednesday-no-metadata.parquet,Heartbleed,Fwd Header Length,7,0,8480,18880,89504,0,7,7,8480,8480
+train,DoS-Wednesday-no-metadata.parquet,Heartbleed,Bwd Header Length,7,0,12456,13952,68160,0,7,7,12456,12456
+train,DoS-Wednesday-no-metadata.parquet,Heartbleed,Fwd Seg Size Min,7,0,44,32,32,0,0,0,32,32
+train,DoS-Wednesday-no-metadata.parquet,Heartbleed,Flow Duration,7,0,,24719667,119297996,0,0,0,24719667,119297996
+train,Infiltration-Thursday-no-metadata.parquet,Benign,Fwd Header Length,145486,0,8480,0,297520,0,201,201,0,8480
+train,Infiltration-Thursday-no-metadata.parquet,Benign,Bwd Header Length,145486,0,12456,0,264872,0,185,185,0,12456
+train,Infiltration-Thursday-no-metadata.parquet,Benign,Fwd Seg Size Min,145486,0,44,0,60,0,44,44,0,44
+train,Infiltration-Thursday-no-metadata.parquet,Benign,Flow Duration,145486,0,,-2,119999936,3,0,3,0,119999936
+train,Infiltration-Thursday-no-metadata.parquet,Infiltration,Fwd Header Length,31,0,8480,40,110472,0,10,10,40,8480
+train,Infiltration-Thursday-no-metadata.parquet,Infiltration,Bwd Header Length,31,0,12456,0,110512,0,9,9,0,12456
+train,Infiltration-Thursday-no-metadata.parquet,Infiltration,Fwd Seg Size Min,31,0,44,20,20,0,0,0,20,20
+train,Infiltration-Thursday-no-metadata.parquet,Infiltration,Flow Duration,31,0,,20,119995180,0,0,0,20,119995180
+train,Portscan-Friday-no-metadata.parquet,Benign,Fwd Header Length,82281,0,8480,0,79632,0,81,81,0,8480
+train,Portscan-Friday-no-metadata.parquet,Benign,Bwd Header Length,82281,0,12456,0,81288,0,83,83,0,12456
+train,Portscan-Friday-no-metadata.parquet,Benign,Fwd Seg Size Min,82281,0,44,0,48,0,2,2,0,44
+train,Portscan-Friday-no-metadata.parquet,Benign,Flow Duration,82281,0,,-13,119999943,6,0,6,0,119999943
+train,Portscan-Friday-no-metadata.parquet,PortScan,Fwd Header Length,1278,0,8480,0,328,0,0,0,0,328
+train,Portscan-Friday-no-metadata.parquet,PortScan,Bwd Header Length,1278,0,12456,0,296,0,0,0,0,296
+train,Portscan-Friday-no-metadata.parquet,PortScan,Fwd Seg Size Min,1278,0,44,0,40,0,0,0,0,40
+train,Portscan-Friday-no-metadata.parquet,PortScan,Flow Duration,1278,0,,2,117896650,0,0,0,2,117896650
+train,WebAttacks-Thursday-no-metadata.parquet,Benign,Fwd Header Length,107648,0,8480,0,4167632,0,170,170,0,8480
+train,WebAttacks-Thursday-no-metadata.parquet,Benign,Bwd Header Length,107648,0,12456,0,5392380,0,167,167,0,12456
+train,WebAttacks-Thursday-no-metadata.parquet,Benign,Fwd Seg Size Min,107648,0,44,0,60,0,7,7,0,44
+train,WebAttacks-Thursday-no-metadata.parquet,Benign,Flow Duration,107648,0,,-1,119999992,8,0,8,0,119999992
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Fwd Header Length,988,0,8480,32,6536,0,0,0,32,6536
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Bwd Header Length,988,0,12456,32,3368,0,0,0,32,3368
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Fwd Seg Size Min,988,0,44,32,32,0,0,0,32,32
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Flow Duration,988,0,,20,35446860,0,0,0,20,35446860
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Fwd Header Length,15,0,8480,32,168,0,0,0,32,168
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Bwd Header Length,15,0,12456,32,168,0,0,0,32,168
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Fwd Seg Size Min,15,0,44,32,32,0,0,0,32,32
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Flow Duration,15,0,,42,5086516,0,0,0,42,5086516
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Fwd Header Length,443,0,8480,32,6664,0,0,0,32,6664
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Bwd Header Length,443,0,12456,0,3656,0,0,0,0,3656
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Fwd Seg Size Min,443,0,44,32,32,0,0,0,32,32
+train,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Flow Duration,443,0,,4,70203058,0,0,0,4,70203058
+validation,Benign-Monday-no-metadata.parquet,Benign,Fwd Header Length,68664,0,8480,-1006623756,4644908,5,85,90,0,8480
+validation,Benign-Monday-no-metadata.parquet,Benign,Bwd Header Length,68664,0,12456,-167770490,5825212,4,93,97,0,12456
+validation,Benign-Monday-no-metadata.parquet,Benign,Fwd Seg Size Min,68664,0,44,-83885313,78,5,6,11,0,44
+validation,Benign-Monday-no-metadata.parquet,Benign,Flow Duration,68664,0,,-1,119999670,4,0,4,0,119999670
+validation,Botnet-Friday-no-metadata.parquet,Benign,Fwd Header Length,25857,0,8480,0,4155916,0,33,33,0,8480
+validation,Botnet-Friday-no-metadata.parquet,Benign,Bwd Header Length,25857,0,12456,0,5311880,0,35,35,0,12456
+validation,Botnet-Friday-no-metadata.parquet,Benign,Fwd Seg Size Min,25857,0,44,0,56,0,4,4,0,44
+validation,Botnet-Friday-no-metadata.parquet,Benign,Flow Duration,25857,0,,-1,119999671,1,0,1,0,119999671
+validation,Botnet-Friday-no-metadata.parquet,Bot,Fwd Header Length,206,0,8480,20,772,0,0,0,20,772
+validation,Botnet-Friday-no-metadata.parquet,Bot,Bwd Header Length,206,0,12456,20,1712,0,0,0,20,1712
+validation,Botnet-Friday-no-metadata.parquet,Bot,Fwd Seg Size Min,206,0,44,20,32,0,0,0,20,32
+validation,Botnet-Friday-no-metadata.parquet,Bot,Flow Duration,206,0,,1,1045232,0,0,0,1,1045232
+validation,Bruteforce-Tuesday-no-metadata.parquet,Benign,Fwd Header Length,57066,0,8480,-2147482640,2990004,1,68,69,0,8480
+validation,Bruteforce-Tuesday-no-metadata.parquet,Benign,Bwd Header Length,57066,0,12456,0,3863760,0,72,72,0,12456
+validation,Bruteforce-Tuesday-no-metadata.parquet,Benign,Fwd Seg Size Min,57066,0,44,-536870660,138,1,12,13,0,44
+validation,Bruteforce-Tuesday-no-metadata.parquet,Benign,Flow Duration,57066,0,,-1,119999961,3,0,3,0,119999961
+validation,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Fwd Header Length,919,0,8480,32,296,0,0,0,32,296
+validation,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Bwd Header Length,919,0,12456,0,488,0,0,0,0,488
+validation,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Fwd Seg Size Min,919,0,44,32,32,0,0,0,32,32
+validation,Bruteforce-Tuesday-no-metadata.parquet,FTP-Patator,Flow Duration,919,0,,1,10529952,0,0,0,1,10529952
+validation,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Fwd Header Length,493,0,8480,32,1112,0,0,0,32,1112
+validation,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Bwd Header Length,493,0,12456,0,1456,0,0,0,0,1456
+validation,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Fwd Seg Size Min,493,0,44,32,32,0,0,0,32,32
+validation,Bruteforce-Tuesday-no-metadata.parquet,SSH-Patator,Flow Duration,493,0,,5,19550194,0,0,0,5,19550194
+validation,DDoS-Friday-no-metadata.parquet,Benign,Fwd Header Length,14018,0,8480,0,35840,0,7,7,0,8480
+validation,DDoS-Friday-no-metadata.parquet,Benign,Bwd Header Length,14018,0,12456,0,33128,0,7,7,0,12456
+validation,DDoS-Friday-no-metadata.parquet,Benign,Fwd Seg Size Min,14018,0,44,0,52,0,1,1,0,44
+validation,DDoS-Friday-no-metadata.parquet,Benign,Flow Duration,14018,0,,1,119999439,0,0,0,1,119999439
+validation,DDoS-Friday-no-metadata.parquet,DDoS,Fwd Header Length,19267,0,8480,20,212,0,0,0,20,212
+validation,DDoS-Friday-no-metadata.parquet,DDoS,Bwd Header Length,19267,0,12456,0,172,0,0,0,0,172
+validation,DDoS-Friday-no-metadata.parquet,DDoS,Fwd Seg Size Min,19267,0,44,20,20,0,0,0,20,20
+validation,DDoS-Friday-no-metadata.parquet,DDoS,Flow Duration,19267,0,,5,102814644,0,0,0,5,102814644
+validation,DoS-Wednesday-no-metadata.parquet,Benign,Fwd Header Length,58604,0,8480,0,4202748,0,68,68,0,8480
+validation,DoS-Wednesday-no-metadata.parquet,Benign,Bwd Header Length,58604,0,12456,0,5268240,0,72,72,0,12456
+validation,DoS-Wednesday-no-metadata.parquet,Benign,Fwd Seg Size Min,58604,0,44,0,56,0,12,12,0,44
+validation,DoS-Wednesday-no-metadata.parquet,Benign,Flow Duration,58604,0,,-1,119999955,3,0,3,0,119999955
+validation,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Fwd Header Length,1593,0,8480,64,656,0,0,0,64,656
+validation,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Bwd Header Length,1593,0,12456,0,296,0,0,0,0,296
+validation,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Fwd Seg Size Min,1593,0,44,32,40,0,0,0,32,40
+validation,DoS-Wednesday-no-metadata.parquet,DoS GoldenEye,Flow Duration,1593,0,,814,119295746,0,0,0,814,119295746
+validation,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Fwd Header Length,26009,0,8480,20,496,0,0,0,20,496
+validation,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Bwd Header Length,26009,0,12456,0,328,0,0,0,0,328
+validation,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Fwd Seg Size Min,26009,0,44,20,32,0,0,0,20,32
+validation,DoS-Wednesday-no-metadata.parquet,DoS Hulk,Flow Duration,26009,0,,1,119968626,0,0,0,1,119968626
+validation,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Fwd Header Length,745,0,8480,32,664,0,0,0,32,664
+validation,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Bwd Header Length,745,0,12456,0,128,0,0,0,0,128
+validation,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Fwd Seg Size Min,745,0,44,20,40,0,0,0,20,40
+validation,DoS-Wednesday-no-metadata.parquet,DoS Slowhttptest,Flow Duration,745,0,,6,119729760,0,0,0,6,119729760
+validation,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Fwd Header Length,821,0,8480,32,536,0,0,0,32,536
+validation,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Bwd Header Length,821,0,12456,0,136,0,0,0,0,136
+validation,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Fwd Seg Size Min,821,0,44,32,40,0,0,0,32,40
+validation,DoS-Wednesday-no-metadata.parquet,DoS slowloris,Flow Duration,821,0,,17,119016255,0,0,0,17,119016255
+validation,DoS-Wednesday-no-metadata.parquet,Heartbleed,Fwd Header Length,2,0,8480,85928,89772,0,2,2,8480,8480
+validation,DoS-Wednesday-no-metadata.parquet,Heartbleed,Bwd Header Length,2,0,12456,55336,64896,0,2,2,12456,12456
+validation,DoS-Wednesday-no-metadata.parquet,Heartbleed,Fwd Seg Size Min,2,0,44,32,32,0,0,0,32,32
+validation,DoS-Wednesday-no-metadata.parquet,Heartbleed,Flow Duration,2,0,,119299621,119302728,0,0,0,119299621,119302728
+validation,Infiltration-Thursday-no-metadata.parquet,Benign,Fwd Header Length,31022,0,8480,0,302496,0,46,46,0,8480
+validation,Infiltration-Thursday-no-metadata.parquet,Benign,Bwd Header Length,31022,0,12456,0,154496,0,44,44,0,12456
+validation,Infiltration-Thursday-no-metadata.parquet,Benign,Fwd Seg Size Min,31022,0,44,0,60,0,13,13,0,44
+validation,Infiltration-Thursday-no-metadata.parquet,Benign,Flow Duration,31022,0,,1,119999005,0,0,0,1,119999005
+validation,Infiltration-Thursday-no-metadata.parquet,Infiltration,Fwd Header Length,3,0,8480,112,972,0,0,0,112,972
+validation,Infiltration-Thursday-no-metadata.parquet,Infiltration,Bwd Header Length,3,0,12456,132,1052,0,0,0,132,1052
+validation,Infiltration-Thursday-no-metadata.parquet,Infiltration,Fwd Seg Size Min,3,0,44,20,20,0,0,0,20,20
+validation,Infiltration-Thursday-no-metadata.parquet,Infiltration,Flow Duration,3,0,,42664070,78233714,0,0,0,42664070,78233714
+validation,Portscan-Friday-no-metadata.parquet,Benign,Fwd Header Length,17571,0,8480,0,35556,0,15,15,0,8480
+validation,Portscan-Friday-no-metadata.parquet,Benign,Bwd Header Length,17571,0,12456,0,38376,0,16,16,0,12456
+validation,Portscan-Friday-no-metadata.parquet,Benign,Fwd Seg Size Min,17571,0,44,0,60,0,1,1,0,44
+validation,Portscan-Friday-no-metadata.parquet,Benign,Flow Duration,17571,0,,-1,119998514,1,0,1,0,119998514
+validation,Portscan-Friday-no-metadata.parquet,PortScan,Fwd Header Length,287,0,8480,0,200,0,0,0,0,200
+validation,Portscan-Friday-no-metadata.parquet,PortScan,Bwd Header Length,287,0,12456,0,200,0,0,0,0,200
+validation,Portscan-Friday-no-metadata.parquet,PortScan,Fwd Seg Size Min,287,0,44,0,40,0,0,0,0,40
+validation,Portscan-Friday-no-metadata.parquet,PortScan,Flow Duration,287,0,,6,119809735,0,0,0,6,119809735
+validation,WebAttacks-Thursday-no-metadata.parquet,Benign,Fwd Header Length,22904,0,8480,0,498764,0,30,30,0,8480
+validation,WebAttacks-Thursday-no-metadata.parquet,Benign,Bwd Header Length,22904,0,12456,0,839400,0,28,28,0,12456
+validation,WebAttacks-Thursday-no-metadata.parquet,Benign,Fwd Seg Size Min,22904,0,44,0,56,0,5,5,0,44
+validation,WebAttacks-Thursday-no-metadata.parquet,Benign,Flow Duration,22904,0,,-1,119999993,1,0,1,0,119999993
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Fwd Header Length,251,0,8480,32,6504,0,0,0,32,6504
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Bwd Header Length,251,0,12456,32,3336,0,0,0,32,3336
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Fwd Seg Size Min,251,0,44,32,32,0,0,0,32,32
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Brute Force,Flow Duration,251,0,,20,35451960,0,0,0,20,35451960
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Fwd Header Length,3,0,8480,32,200,0,0,0,32,200
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Bwd Header Length,3,0,12456,32,136,0,0,0,32,136
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Fwd Seg Size Min,3,0,44,32,32,0,0,0,32,32
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - Sql Injection,Flow Duration,3,0,,48,5012479,0,0,0,48,5012479
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Fwd Header Length,107,0,8480,32,6792,0,0,0,32,6792
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Bwd Header Length,107,0,12456,0,3496,0,0,0,0,3496
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Fwd Seg Size Min,107,0,44,32,32,0,0,0,32,32
+validation,WebAttacks-Thursday-no-metadata.parquet,Web Attack - XSS,Flow Duration,107,0,,18,69421747,0,0,0,18,69421747
