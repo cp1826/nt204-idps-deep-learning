@@ -27,7 +27,7 @@ git clone https://github.com/cp1826/nt204-idps-deep-learning.git
 cd nt204-idps-deep-learning
 ```
 
-Dùng `git pull --ff-only` để cập nhật trước khi làm việc. Sau khi lưu các thay đổi vào một commit, dùng `git push` để đồng bộ lên GitHub. Tải bản **CIC-IDS2017 Cleaned V3** vào `data/`. Git bỏ qua `data/`, `checkpoints/` và các tệp Parquet, vì vậy mỗi máy cần chuẩn bị riêng các đầu vào cho lượt chạy. [Bộ dữ liệu trên Kaggle](https://www.kaggle.com/datasets/dhoogla/cicids2017) · [Phạm vi và tệp nguồn Ngày 2](report/archive/Ngay_02.md)
+Dùng `git pull --ff-only` để cập nhật trước khi làm việc. Sau khi lưu các thay đổi vào một commit, dùng `git push` để đồng bộ lên GitHub. Tải bản **CIC-IDS2017 Cleaned V3** vào `data/`. Git bỏ qua `data/`, `checkpoints/` và các tệp Parquet, vì vậy mỗi máy cần chuẩn bị riêng các đầu vào cho lượt chạy. [Bộ dữ liệu trên Kaggle](https://www.kaggle.com/datasets/dhoogla/cicids2017) · [Phạm vi và tệp nguồn Ngày 2](report/Ngay_02_full_scope.md)
 
 ## Chạy demo của đợt ba tệp
 
