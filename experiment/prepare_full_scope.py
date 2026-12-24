@@ -170,19 +170,23 @@ def write_mlp_input(dataset, path, features, scaler):
             ], schema=schema))
 
 
-def filter_collisions(db, relation, features, model):
+def filter_collisions(db, relation, features, model, *, preserve_test=False):
     fields = ", ".join(map(column, features))
     # Both the RF cast and the output of StandardScaler for MLP use float32.
     casts = [f"CAST({column(name)} AS FLOAT)" for name in features]
     fingerprint = f"hash({', '.join(casts)})"
     vector = ", ".join(f"{cast} AS {column(name)}" for name, cast in zip(features, casts))
+    target = "CASE WHEN split <> 'test' THEN target END" if preserve_test else "target"
+    exclusion = "mixed OR priority < keep_priority"
+    if preserve_test:
+        exclusion = f"split <> 'test' AND ({exclusion})"
     db.execute(f"""
         CREATE OR REPLACE TEMP TABLE input_collisions AS
         WITH repeated AS (
             SELECT {fingerprint} AS fingerprint FROM {relation}
             GROUP BY fingerprint HAVING count(*) > 1
         ), candidates AS (
-            SELECT {vector}, source_file, source_row, split, target,
+            SELECT {vector}, source_file, source_row, split, {target} AS target,
                    CASE split WHEN 'test' THEN 2 WHEN 'validation' THEN 1 ELSE 0 END AS priority
             FROM {relation}
             WHERE {fingerprint} IN (SELECT fingerprint FROM repeated)
@@ -202,20 +206,25 @@ def filter_collisions(db, relation, features, model):
         FROM input_collisions
     """).fetchall()
     removed = dict.fromkeys(SPLITS, 0)
-    removed.update(db.execute("""
+    removed.update(db.execute(f"""
         SELECT split, count(*) FROM input_collisions
-        WHERE mixed OR priority < keep_priority GROUP BY split
+        WHERE {exclusion} GROUP BY split
     """).fetchall())
-    db.execute("""
+    db.execute(f"""
         INSERT INTO excluded SELECT source_file, source_row FROM input_collisions
-        WHERE mixed OR priority < keep_priority
+        WHERE {exclusion}
     """).fetchall()
     result = {"model": model, "shared_vectors": shared, "mixed_vectors": mixed, "removed": removed}
+    if preserve_test:
+        result["removed_for_test_overlap"] = dict(db.execute("""
+            SELECT split, count(*) FROM input_collisions
+            WHERE keep_priority = 2 AND priority < 2 GROUP BY split
+        """).fetchall())
     print(json.dumps(result), flush=True)
     return result
 
 
-def prepare_model_inputs(db, features, parquet_path):
+def prepare_model_inputs(db, features, parquet_path, *, preserve_test=False):
     history = []
     mlp_path = parquet_path.with_name("mlp_input.parquet")
     while True:
@@ -228,7 +237,7 @@ def prepare_model_inputs(db, features, parquet_path):
         db.sql(f"""
             SELECT {values}, Label, target, source_file, source_row, group_id, split FROM partitioned
         """).create_view("clipped", replace=True)
-        rf = filter_collisions(db, "clipped", features, "Random Forest")
+        rf = filter_collisions(db, "clipped", features, "Random Forest", preserve_test=preserve_test)
         history.append(rf)
         if any(rf["removed"].values()):
             continue
@@ -240,7 +249,7 @@ def prepare_model_inputs(db, features, parquet_path):
         scaler = fit_scaler(dataset, features)
         write_mlp_input(dataset, mlp_path, features, scaler)
         db.from_parquet(str(mlp_path)).create_view("mlp_input", replace=True)
-        mlp = filter_collisions(db, "mlp_input", features, "MLP")
+        mlp = filter_collisions(db, "mlp_input", features, "MLP", preserve_test=preserve_test)
         history.append(mlp)
         if not any(mlp["removed"].values()):
             if any(result["shared_vectors"] or result["mixed_vectors"] for result in (rf, mlp)):

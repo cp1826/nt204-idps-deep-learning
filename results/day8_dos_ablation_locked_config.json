@@ -1,0 +1,28 @@
+{
+  "dataset": "data/cicids2017_full_scope_split.parquet",
+  "threshold_selection_split": "validation",
+  "validation_rows": 344201,
+  "decision_rule": "p_attack >= threshold",
+  "primary_threshold_rule": "Max F1",
+  "models": {
+    "MLP": {
+      "checkpoint": "checkpoints/day8_dos_ablation_mlp.joblib",
+      "sha256": "e42d4d19c42d85ed707869401f749a855d9d620fa28b996fc09c73108db589d2",
+      "validation_scores": "results/day8_dos_ablation_mlp_validation.parquet",
+      "thresholds": {
+        "Max F1": 0.7441005706787109,
+        "Max recall @ FPR <= 1%": 0.05218099430203438
+      }
+    },
+    "Random Forest": {
+      "checkpoint": "checkpoints/day8_dos_ablation_rf.joblib",
+      "sha256": "6f4cf09677a3858e308b36ecd38e26ef2c98d16cc4caf82faf55457ea0fb56b8",
+      "validation_scores": "results/day8_dos_ablation_rf_validation.parquet",
+      "thresholds": {
+        "Max F1": 0.15164541333251338,
+        "Max recall @ FPR <= 1%": 0.020689655172413793
+      }
+    }
+  },
+  "protocol": "dos-ablation"
+}

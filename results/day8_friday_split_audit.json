@@ -1,0 +1,323 @@
+{
+  "source_rows": 2313810,
+  "split_rows": [
+    [
+      "test",
+      516824,
+      385417,
+      131407
+    ],
+    [
+      "train",
+      1419906,
+      1251216,
+      168690
+    ],
+    [
+      "validation",
+      304989,
+      268789,
+      36200
+    ]
+  ],
+  "label_rows": [
+    [
+      "test",
+      "Benign",
+      385417
+    ],
+    [
+      "test",
+      "Bot",
+      1437
+    ],
+    [
+      "test",
+      "DDoS",
+      128014
+    ],
+    [
+      "test",
+      "PortScan",
+      1956
+    ],
+    [
+      "train",
+      "Benign",
+      1251216
+    ],
+    [
+      "train",
+      "DoS GoldenEye",
+      8451
+    ],
+    [
+      "train",
+      "DoS Hulk",
+      142117
+    ],
+    [
+      "train",
+      "DoS Slowhttptest",
+      4314
+    ],
+    [
+      "train",
+      "DoS slowloris",
+      4452
+    ],
+    [
+      "train",
+      "FTP-Patator",
+      4911
+    ],
+    [
+      "train",
+      "Heartbleed",
+      9
+    ],
+    [
+      "train",
+      "Infiltration",
+      34
+    ],
+    [
+      "train",
+      "SSH-Patator",
+      2662
+    ],
+    [
+      "train",
+      "Web Attack - Brute Force",
+      1198
+    ],
+    [
+      "train",
+      "Web Attack - Sql Injection",
+      17
+    ],
+    [
+      "train",
+      "Web Attack - XSS",
+      525
+    ],
+    [
+      "validation",
+      "Benign",
+      268789
+    ],
+    [
+      "validation",
+      "DoS GoldenEye",
+      1831
+    ],
+    [
+      "validation",
+      "DoS Hulk",
+      30550
+    ],
+    [
+      "validation",
+      "DoS Slowhttptest",
+      914
+    ],
+    [
+      "validation",
+      "DoS slowloris",
+      921
+    ],
+    [
+      "validation",
+      "FTP-Patator",
+      1020
+    ],
+    [
+      "validation",
+      "Heartbleed",
+      2
+    ],
+    [
+      "validation",
+      "Infiltration",
+      2
+    ],
+    [
+      "validation",
+      "SSH-Patator",
+      557
+    ],
+    [
+      "validation",
+      "Web Attack - Brute Force",
+      272
+    ],
+    [
+      "validation",
+      "Web Attack - Sql Injection",
+      4
+    ],
+    [
+      "validation",
+      "Web Attack - XSS",
+      127
+    ]
+  ],
+  "friday_source_rows": {
+    "Botnet-Friday-no-metadata.parquet": 176038,
+    "DDoS-Friday-no-metadata.parquet": 221264,
+    "Portscan-Friday-no-metadata.parquet": 119522
+  },
+  "raw_removals": [
+    [
+      "raw_friday_overlap",
+      "train",
+      41864
+    ],
+    [
+      "raw_friday_overlap",
+      "validation",
+      8995
+    ],
+    [
+      "raw_mixed_development_labels",
+      "train",
+      192
+    ],
+    [
+      "raw_mixed_development_labels",
+      "validation",
+      47
+    ]
+  ],
+  "excluded_rows": 72091,
+  "shared_raw_groups": 0,
+  "input_vector_audit": [
+    {
+      "model": "Random Forest",
+      "shared_vectors": 19948,
+      "mixed_vectors": 24,
+      "removed": {
+        "train": 18144,
+        "validation": 2652,
+        "test": 0
+      },
+      "removed_for_test_overlap": {
+        "train": 12055,
+        "validation": 2643
+      }
+    },
+    {
+      "model": "Random Forest",
+      "shared_vectors": 0,
+      "mixed_vectors": 0,
+      "removed": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "removed_for_test_overlap": {}
+    },
+    {
+      "model": "MLP",
+      "shared_vectors": 125,
+      "mixed_vectors": 0,
+      "removed": {
+        "train": 151,
+        "validation": 5,
+        "test": 0
+      },
+      "removed_for_test_overlap": {
+        "train": 14,
+        "validation": 5
+      }
+    },
+    {
+      "model": "Random Forest",
+      "shared_vectors": 0,
+      "mixed_vectors": 0,
+      "removed": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "removed_for_test_overlap": {}
+    },
+    {
+      "model": "MLP",
+      "shared_vectors": 8,
+      "mixed_vectors": 0,
+      "removed": {
+        "train": 9,
+        "validation": 0,
+        "test": 0
+      },
+      "removed_for_test_overlap": {
+        "train": 1
+      }
+    },
+    {
+      "model": "Random Forest",
+      "shared_vectors": 0,
+      "mixed_vectors": 0,
+      "removed": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "removed_for_test_overlap": {}
+    },
+    {
+      "model": "MLP",
+      "shared_vectors": 25,
+      "mixed_vectors": 0,
+      "removed": {
+        "train": 32,
+        "validation": 0,
+        "test": 0
+      },
+      "removed_for_test_overlap": {}
+    },
+    {
+      "model": "Random Forest",
+      "shared_vectors": 0,
+      "mixed_vectors": 0,
+      "removed": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "removed_for_test_overlap": {}
+    },
+    {
+      "model": "MLP",
+      "shared_vectors": 0,
+      "mixed_vectors": 0,
+      "removed": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "removed_for_test_overlap": {}
+    }
+  ],
+  "clip_bounds": {
+    "Fwd Header Length": {
+      "lower": 0,
+      "upper": 9332
+    },
+    "Bwd Header Length": {
+      "lower": 0,
+      "upper": 13672
+    },
+    "Fwd Seg Size Min": {
+      "lower": 0,
+      "upper": 44
+    },
+    "Flow Duration": {
+      "lower": 0,
+      "upper": null
+    }
+  },
+  "train_fraction_of_development": 0.8235,
+  "split_seed": 42
+}

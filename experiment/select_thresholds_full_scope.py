@@ -9,10 +9,14 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_curve
 
+from training_protocol import ROOT, select_protocol
+
 
 def main():
-    results = Path("results")
-    dataset = "data/cicids2017_full_scope_split.parquet"
+    protocol, settings = select_protocol()
+    results = ROOT / "results"
+    dataset = f"data/{settings['dataset']}"
+    prefix = settings["result_prefix"]
     ids = ["source_file", "source_row"]
     metadata = [*ids, "Label", "target"]
 
@@ -30,16 +34,18 @@ def main():
             FROM read_parquet(?)
             WHERE split = 'validation'
             ORDER BY source_file, source_row
-        """, [dataset]).fetchdf()
+        """, [str(ROOT / dataset)]).fetchdf()
 
-    assert len(validation) == 344_201
-    assert validation["source_file"].nunique() == 8
+    assert validation["source_file"].nunique() == (5 if protocol == "friday" else 8)
+    assert validation["source_file"].str.contains("-Friday-").any() == (protocol != "friday")
     assert not validation.duplicated(ids).any()
 
     y = validation["target"].to_numpy()
     attack, benign = y == 1, y == 0
     n_attack, n_benign = int(attack.sum()), int(benign.sum())
-    assert (n_attack, n_benign) == (50_701, 293_500)
+    expected_counts = (36_200, 268_789) if protocol == "friday" else (50_701, 293_500)
+    assert n_attack + n_benign == len(validation)
+    assert (n_attack, n_benign) == expected_counts
     assert set(validation.loc[attack, "Label"]).issubset(attack_labels)
     max_fp = n_benign // 100
 
@@ -52,18 +58,21 @@ def main():
         "decision_rule": "p_attack >= threshold",
         "primary_threshold_rule": primary,
         "models": {},
-        "demo": {
+    }
+    if protocol == "grouped":
+        config["demo"] = {
             "model": "MLP",
             "threshold_rule": primary,
             "IDS": {"above_or_at_threshold": "Alert and Allow", "below_threshold": "Allow"},
             "IPS": {"above_or_at_threshold": "Drop", "below_threshold": "Allow"},
-        },
-    }
+        }
+    else:
+        config["protocol"] = protocol
 
     metrics, by_label = [], []
     for name, stem in {
-        "MLP": "day4_mlp_full_scope",
-        "Random Forest": "day4_rf_full_scope",
+        "MLP": settings["mlp"],
+        "Random Forest": settings["rf"],
     }.items():
         scores_path = results / f"{stem}_validation.parquet"
         checkpoint = Path("checkpoints") / f"{stem}.joblib"
@@ -87,12 +96,12 @@ def main():
         }
         assert all(np.isfinite(threshold) for threshold in selected.values())
 
-        with checkpoint.open("rb") as stream:
+        with (ROOT / checkpoint).open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         config["models"][name] = {
             "checkpoint": checkpoint.as_posix(),
             "sha256": digest,
-            "validation_scores": scores_path.as_posix(),
+            "validation_scores": scores_path.relative_to(ROOT).as_posix(),
             "thresholds": selected,
         }
 
@@ -122,12 +131,12 @@ def main():
                 })
 
     table = pd.DataFrame(metrics)
-    table.to_csv(results / "day5_full_scope_validation_metrics.csv", index=False)
+    table.to_csv(results / f"{prefix}_validation_metrics.csv", index=False)
     pd.DataFrame(by_label).to_csv(
-        results / "day5_full_scope_validation_recall_by_label.csv",
+        results / f"{prefix}_validation_recall_by_label.csv",
         index=False, encoding="utf-8-sig",
     )
-    lock_path = results / "day5_full_scope_locked_config.json"
+    lock_path = results / f"{prefix}_locked_config.json"
     lock_path.write_text(
         json.dumps(config, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
         encoding="utf-8",
@@ -140,7 +149,7 @@ def main():
         "threshold": "{:.10f}".format, "F1": "{:.6f}".format,
         "recall": "{:.4%}".format, "FPR": "{:.4%}".format, "AP": "{:.6f}".format,
     }))
-    print(f"OK: locked validation thresholds and checkpoint hashes in {lock_path}")
+    print(f"OK: locked validation thresholds and checkpoint hashes in {lock_path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

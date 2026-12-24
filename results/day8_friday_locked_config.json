@@ -1,0 +1,28 @@
+{
+  "dataset": "data/cicids2017_friday_holdout_split.parquet",
+  "threshold_selection_split": "validation",
+  "validation_rows": 304989,
+  "decision_rule": "p_attack >= threshold",
+  "primary_threshold_rule": "Max F1",
+  "models": {
+    "MLP": {
+      "checkpoint": "checkpoints/day8_friday_mlp.joblib",
+      "sha256": "4f6754084cbf2bde4eb752af79225ae1bc726fc27240d89ab7671e95d2db42cf",
+      "validation_scores": "results/day8_friday_mlp_validation.parquet",
+      "thresholds": {
+        "Max F1": 0.4730038642883301,
+        "Max recall @ FPR <= 1%": 0.0791940987110138
+      }
+    },
+    "Random Forest": {
+      "checkpoint": "checkpoints/day8_friday_rf.joblib",
+      "sha256": "06f6836a06a64a0018ed09046c94cda5b784816d62c0742ac444924d435c0e6c",
+      "validation_scores": "results/day8_friday_rf_validation.parquet",
+      "thresholds": {
+        "Max F1": 0.28870297144842405,
+        "Max recall @ FPR <= 1%": 0.038210643425336095
+      }
+    }
+  },
+  "protocol": "friday"
+}

@@ -1,0 +1,85 @@
+﻿model,rule,label,detected,flows,recall,note
+MLP,Threshold 0.50,Bot,0,205,0.0,
+MLP,Threshold 0.50,DDoS,19230,19267,0.9980796179996886,
+MLP,Threshold 0.50,DoS GoldenEye,1557,1593,0.9774011299435028,
+MLP,Threshold 0.50,DoS Hulk,25661,26007,0.9866958895681932,
+MLP,Threshold 0.50,DoS Slowhttptest,738,745,0.9906040268456375,
+MLP,Threshold 0.50,DoS slowloris,801,820,0.9768292682926829,
+MLP,Threshold 0.50,FTP-Patator,0,919,0.0,
+MLP,Threshold 0.50,Heartbleed,0,2,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+MLP,Threshold 0.50,Infiltration,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+MLP,Threshold 0.50,PortScan,26,286,0.09090909090909091,
+MLP,Threshold 0.50,SSH-Patator,0,493,0.0,
+MLP,Threshold 0.50,Web Attack - Brute Force,0,251,0.0,
+MLP,Threshold 0.50,Web Attack - Sql Injection,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+MLP,Threshold 0.50,Web Attack - XSS,0,107,0.0,
+MLP,Max F1,Bot,0,205,0.0,
+MLP,Max F1,DDoS,19230,19267,0.9980796179996886,
+MLP,Max F1,DoS GoldenEye,1531,1593,0.9610797237915882,
+MLP,Max F1,DoS Hulk,25534,26007,0.9818125889183681,
+MLP,Max F1,DoS Slowhttptest,737,745,0.9892617449664429,
+MLP,Max F1,DoS slowloris,801,820,0.9768292682926829,
+MLP,Max F1,FTP-Patator,0,919,0.0,
+MLP,Max F1,Heartbleed,0,2,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+MLP,Max F1,Infiltration,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+MLP,Max F1,PortScan,21,286,0.07342657342657342,
+MLP,Max F1,SSH-Patator,0,493,0.0,
+MLP,Max F1,Web Attack - Brute Force,0,251,0.0,
+MLP,Max F1,Web Attack - Sql Injection,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+MLP,Max F1,Web Attack - XSS,0,107,0.0,
+MLP,Max recall @ FPR <= 1%,Bot,0,205,0.0,
+MLP,Max recall @ FPR <= 1%,DDoS,19253,19267,0.9992733689728551,
+MLP,Max recall @ FPR <= 1%,DoS GoldenEye,1593,1593,1.0,
+MLP,Max recall @ FPR <= 1%,DoS Hulk,25845,26007,0.9937709078325067,
+MLP,Max recall @ FPR <= 1%,DoS Slowhttptest,739,745,0.9919463087248322,
+MLP,Max recall @ FPR <= 1%,DoS slowloris,820,820,1.0,
+MLP,Max recall @ FPR <= 1%,FTP-Patator,6,919,0.006528835690968444,
+MLP,Max recall @ FPR <= 1%,Heartbleed,0,2,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+MLP,Max recall @ FPR <= 1%,Infiltration,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+MLP,Max recall @ FPR <= 1%,PortScan,50,286,0.17482517482517482,
+MLP,Max recall @ FPR <= 1%,SSH-Patator,0,493,0.0,
+MLP,Max recall @ FPR <= 1%,Web Attack - Brute Force,0,251,0.0,
+MLP,Max recall @ FPR <= 1%,Web Attack - Sql Injection,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+MLP,Max recall @ FPR <= 1%,Web Attack - XSS,0,107,0.0,
+Random Forest,Threshold 0.50,Bot,0,205,0.0,
+Random Forest,Threshold 0.50,DDoS,19250,19267,0.9991176623241812,
+Random Forest,Threshold 0.50,DoS GoldenEye,1587,1593,0.9962335216572504,
+Random Forest,Threshold 0.50,DoS Hulk,25863,26007,0.9944630291844503,
+Random Forest,Threshold 0.50,DoS Slowhttptest,738,745,0.9906040268456375,
+Random Forest,Threshold 0.50,DoS slowloris,819,820,0.998780487804878,
+Random Forest,Threshold 0.50,FTP-Patator,0,919,0.0,
+Random Forest,Threshold 0.50,Heartbleed,0,2,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+Random Forest,Threshold 0.50,Infiltration,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+Random Forest,Threshold 0.50,PortScan,15,286,0.05244755244755245,
+Random Forest,Threshold 0.50,SSH-Patator,0,493,0.0,
+Random Forest,Threshold 0.50,Web Attack - Brute Force,0,251,0.0,
+Random Forest,Threshold 0.50,Web Attack - Sql Injection,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+Random Forest,Threshold 0.50,Web Attack - XSS,0,107,0.0,
+Random Forest,Max F1,Bot,0,205,0.0,
+Random Forest,Max F1,DDoS,19261,19267,0.9996885867026521,
+Random Forest,Max F1,DoS GoldenEye,1593,1593,1.0,
+Random Forest,Max F1,DoS Hulk,25954,26007,0.9979620871303879,
+Random Forest,Max F1,DoS Slowhttptest,742,745,0.9959731543624161,
+Random Forest,Max F1,DoS slowloris,819,820,0.998780487804878,
+Random Forest,Max F1,FTP-Patator,0,919,0.0,
+Random Forest,Max F1,Heartbleed,0,2,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+Random Forest,Max F1,Infiltration,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+Random Forest,Max F1,PortScan,53,286,0.1853146853146853,
+Random Forest,Max F1,SSH-Patator,2,493,0.004056795131845842,
+Random Forest,Max F1,Web Attack - Brute Force,210,251,0.8366533864541833,
+Random Forest,Max F1,Web Attack - Sql Injection,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+Random Forest,Max F1,Web Attack - XSS,88,107,0.822429906542056,
+Random Forest,Max recall @ FPR <= 1%,Bot,0,205,0.0,
+Random Forest,Max recall @ FPR <= 1%,DDoS,19261,19267,0.9996885867026521,
+Random Forest,Max recall @ FPR <= 1%,DoS GoldenEye,1593,1593,1.0,
+Random Forest,Max recall @ FPR <= 1%,DoS Hulk,26007,26007,1.0,
+Random Forest,Max recall @ FPR <= 1%,DoS Slowhttptest,745,745,1.0,
+Random Forest,Max recall @ FPR <= 1%,DoS slowloris,820,820,1.0,
+Random Forest,Max recall @ FPR <= 1%,FTP-Patator,286,919,0.31120783460282914,
+Random Forest,Max recall @ FPR <= 1%,Heartbleed,1,2,0.5,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+Random Forest,Max recall @ FPR <= 1%,Infiltration,0,3,0.0,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+Random Forest,Max recall @ FPR <= 1%,PortScan,125,286,0.4370629370629371,
+Random Forest,Max recall @ FPR <= 1%,SSH-Patator,6,493,0.012170385395537525,
+Random Forest,Max recall @ FPR <= 1%,Web Attack - Brute Force,218,251,0.8685258964143426,
+Random Forest,Max recall @ FPR <= 1%,Web Attack - Sql Injection,1,3,0.3333333333333333,Chỉ mang tính minh họa vì cỡ mẫu nhỏ
+Random Forest,Max recall @ FPR <= 1%,Web Attack - XSS,100,107,0.9345794392523364,
