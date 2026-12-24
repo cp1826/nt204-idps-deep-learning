@@ -83,22 +83,16 @@ Get-Item -LiteralPath '.\data\cicids2017_full_scope_split.parquet', '.\data\mlp_
 Script thực hiện theo thứ tự sau. [Mã tiền xử lý Ngày 3](../experiment/prepare_full_scope.py)
 
 1. Ghép đủ tám tệp, chuẩn hóa ba nhãn Web Attack và giữ `source_file`, `source_row`. Nhóm theo 77 đặc trưng trước khi giới hạn giá trị, rồi loại 566 luồng mâu thuẫn nhãn.
-2. Dùng seed **42** để chia theo `group_id` với tỷ lệ mục tiêu 70/15/15. Kết quả tham chiếu gồm **1.619.987 train**, **346.412 validation** và **346.845 test**.
-3. Học cận trên `quantile_disc(..., 0.999)` từ giá trị không âm của train cho ba cột độ dài. Áp dụng cận đó và cận dưới `0` ở cả ba tập. Với `Flow Duration`, đưa các giá trị âm về `0`.
-4. Lưu Parquet đã chia. Học `StandardScaler` từ train đã xử lý theo lô và lưu chung danh sách đặc trưng, cận giới hạn và thông tin chia tập trong Joblib. Tải lại và kiểm tra 256 dòng ở mỗi tập.
+2. Dùng seed **42** để chia theo `group_id` với tỷ lệ mục tiêu 70/15/15. Phân vùng ban đầu gồm **1.619.987 train**, **346.412 validation** và **346.845 test**.
+3. Winsorize `Fwd Header Length`, `Bwd Header Length` và `Fwd Seg Size Min` với cận dưới `0` và cận trên `quantile_disc(..., 0.999)` học từ giá trị không âm của train. Áp dụng cùng cận ở cả ba tập. Với `Flow Duration`, đưa các giá trị âm về `0`.
+4. Kiểm tra vector trùng ở đầu vào `float32` của Random Forest và đầu vào sau `StandardScaler` của MLP. Loại toàn bộ nhóm mâu thuẫn Benign/Attack. Với các nhóm còn lại giao nhau giữa các tập, giữ các dòng ở tập có ưu tiên cao nhất theo thứ tự test → validation → train. Sau khi lọc, học lại cận clip và scaler từ train còn lại rồi kiểm tra lại để xác nhận cả hai đầu vào có 0 vector trùng giữa các tập.
+5. Lưu Parquet và Joblib. Joblib chứa danh sách đặc trưng, cận clip, scaler, số luồng từng tập và kết quả từng lượt lọc. Script tải lại scaler và thử 256 dòng ở mỗi tập.
 
-| Đặc trưng | Cận áp dụng | Số dòng thay đổi |
-| --- | --- | ---: |
-| `Fwd Header Length` | `0–8.480` | 2.339 |
-| `Bwd Header Length` | `0–12.456` | 2.355 |
-| `Fwd Seg Size Min` | `0–44` | 393 |
-| `Flow Duration` | Tối thiểu `0` | 88 |
-
-Số dòng tính riêng theo cột. CSV ghi min/max trước và sau, số dòng dưới cận và trên cận theo tập, tệp nguồn, nhãn và đặc trưng. Khi viết báo cáo, ghi rõ số luồng bị loại, phân bố nhãn theo ba tập, ngưỡng học từ train và kết quả tải lại. Mẫu số test của `Heartbleed`, `Infiltration` và `Web Attack - Sql Injection` lần lượt là **2**, **2** và **3** trong lần chia tham chiếu. [CSV trước/sau](Ngay_03_full_scope_clipping.csv) · [Báo cáo Ngày 3 mẫu](Ngay_03_full_scope.md)
+CSV ghi min/max trước và sau clip, số dòng dưới và trên cận theo tập, tệp nguồn, nhãn và đặc trưng của phân vùng cuối. Lấy kích thước tập và cận clip cuối từ báo cáo hoặc từ các đầu ra đã lưu. [CSV trước/sau](Ngay_03_full_scope_clipping.csv) · [Báo cáo Ngày 3](Ngay_03_full_scope.md)
 
 ### Kiểm tra đầu ra trước khi bàn giao
 
-Script Ngày 3 kiểm tra định danh trùng, nhóm chia chéo và vector trùng ở độ chính xác lưu trong Parquet. Các chỉ số này bằng **0** trong lần chạy tham chiếu. Lệnh dưới đây mở lại hai tệp cuối cùng để đối chiếu số luồng của scaler và độ chính xác đầu vào `float32` mà các script huấn luyện cũ sử dụng.
+Script Ngày 3 thực hiện phép kiểm tra trùng trên toàn bộ đầu vào hai mô hình khi tạo dữ liệu. Lệnh dưới đây mở lại hai tệp cuối để đối chiếu số luồng của scaler và kết quả kiểm tra đã lưu.
 
 ```powershell
 @'
@@ -113,34 +107,19 @@ prep = joblib.load("data/mlp_preprocessing_full_scope.joblib")
 with duckdb.connect(config={"threads": 4}) as db:
     db.from_parquet(str(data)).create_view("prepared")
     counts = dict(db.execute("SELECT split, count(*) FROM prepared GROUP BY split").fetchall())
-    assert counts == prep["split_sizes"] == {"train": 1619987, "validation": 346412, "test": 346845}
+    assert counts == prep["split_sizes"]
     assert int(prep["scaler"].n_samples_seen_) == counts["train"]
 
-    fields = ['"' + name.replace('"', '""') + '"' for name in prep["features"]]
-    casts = ", ".join(f"CAST({field} AS FLOAT)" for field in fields)
-    projected = ", ".join(f"CAST({field} AS FLOAT) AS {field}" for field in fields)
-    vector = ", ".join(fields)
-    overlaps, = db.execute(f"""
-        WITH candidates AS (
-            SELECT hash({casts}) AS fingerprint FROM prepared
-            GROUP BY fingerprint HAVING min(split) <> max(split)
-        )
-        SELECT count(*) FROM (
-            SELECT {vector}
-            FROM (
-                SELECT {projected}, split FROM prepared
-                WHERE hash({casts}) IN (SELECT fingerprint FROM candidates)
-            )
-            GROUP BY {vector} HAVING min(split) <> max(split)
-        )
-    """).fetchone()
-    print("Partitions:", counts)
-    print("Scaler fitted rows:", prep["scaler"].n_samples_seen_)
-    print("Exact float32 vectors shared across splits:", overlaps)
+checks = {entry["model"]: entry for entry in prep["input_vector_audit"]}
+assert set(checks) == {"Random Forest", "MLP"}
+assert all(entry["shared_vectors"] == entry["mixed_vectors"] == 0 for entry in checks.values())
+print("Partitions:", counts)
+print("Scaler fitted rows:", prep["scaler"].n_samples_seen_)
+print("Clipping bounds:", prep["clip_bounds"])
+for model, entry in checks.items():
+    print(model, "shared vectors:", entry["shared_vectors"])
 '@ | & $projectPython -X utf8 -
 ```
-
-Kết quả tham chiếu của dòng cuối là **15.276**. Các vector này chỉ trở nên giống hệt sau khi ép sang `float32`. Giữ phát hiện này trong báo cáo và xử lý giao nhau ở biểu diễn đầu vào mô hình trước khi huấn luyện Ngày 4.
 
 ## Tệp cần lưu để làm tiếp
 

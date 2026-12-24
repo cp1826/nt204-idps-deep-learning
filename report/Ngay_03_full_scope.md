@@ -2,7 +2,7 @@
 
 **Đồ án NT204 · Đợt thực nghiệm trên 8 tệp**
 
-Đã ghép 8 tệp CIC-IDS2017 Cleaned V3, loại **566 luồng thuộc 270 nhóm mâu thuẫn Benign/Attack** và lưu **2.313.244 luồng** đã chia theo nhóm. Hai mô hình dùng chung 77 đặc trưng sau khi giới hạn giá trị. `StandardScaler` cho MLP được học từ **1.619.987 luồng train**. [Kế hoạch Ngày 3](../Ke_hoach_10_ngay_NT204_IDPS.md#ngày-3--làm-sạch-chia-tập-và-xây-dựng-pipeline-tiền-xử-lý) · [Báo cáo Ngày 2](Ngay_02_full_scope.md)
+Đã ghép 8 tệp CIC-IDS2017 Cleaned V3, loại **566 luồng mâu thuẫn ở dữ liệu nguồn** và **23.249 luồng ở bước kiểm tra đầu vào mô hình**. Parquet cuối có **2.289.995 luồng**, đủ 14 nhãn Attack. `StandardScaler` cho MLP được học từ **1.598.963 luồng train**. [Kế hoạch Ngày 3](../Ke_hoach_10_ngay_NT204_IDPS.md#ngày-3--làm-sạch-chia-tập-và-xây-dựng-pipeline-tiền-xử-lý) · [Báo cáo Ngày 2](Ngay_02_full_scope.md)
 
 ## 1. Ghép dữ liệu và xử lý nhóm mâu thuẫn
 
@@ -20,26 +20,26 @@ Ghép theo schema đã đối chiếu trên 8 tệp. Giữ `Fwd Header Length` �
 
 Dùng DuckDB 2.0.1 tính `group_id` từ 77 đặc trưng trước khi giới hạn giá trị. Dùng `hash(group_id, 42) % 10000` với seed **42** để gán train nếu chỉ số dưới `7000`, validation nếu chỉ số từ `7000` đến `8499`, và test từ `8500` trở lên.
 
-| Tập | Tổng luồng | Tỷ lệ trên tập sạch | Benign | Attack |
-| --- | ---: | ---: | ---: | ---: |
-| Train | 1.619.987 | 70,03% | 1.385.166 | 234.821 |
-| Validation | 346.412 | 14,98% | 295.706 | 50.706 |
-| Test | 346.845 | 14,99% | 296.150 | 50.695 |
-| **Tổng** | **2.313.244** | **100%** | **1.977.022** | **336.222** |
+| Tập | Sau chia theo nhóm | Loại ở bước đầu vào | Tổng cuối | Tỷ lệ cuối | Benign | Attack |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Train | 1.619.987 | 21.024 | 1.598.963 | 69,82% | 1.364.215 | 234.748 |
+| Validation | 346.412 | 2.211 | 344.201 | 15,03% | 293.500 | 50.701 |
+| Test | 346.845 | 14 | 346.831 | 15,15% | 296.144 | 50.687 |
+| **Tổng** | **2.313.244** | **23.249** | **2.289.995** | **100%** | **1.953.859** | **336.136** |
 
 | Nhãn | Train | Validation | Test |
 | --- | ---: | ---: | ---: |
-| `Benign` | 1.385.166 | 295.706 | 296.150 |
-| `Bot` | 988 | 206 | 218 |
+| `Benign` | 1.364.215 | 293.500 | 296.144 |
+| `Bot` | 977 | 205 | 215 |
 | `DDoS` | 89.207 | 19.267 | 19.537 |
-| `DoS GoldenEye` | 7.157 | 1.593 | 1.536 |
-| `DoS Hulk` | 120.812 | 26.009 | 25.891 |
-| `DoS Slowhttptest` | 3.700 | 745 | 783 |
-| `DoS slowloris` | 3.772 | 821 | 790 |
+| `DoS GoldenEye` | 7.151 | 1.593 | 1.536 |
+| `DoS Hulk` | 120.767 | 26.007 | 25.886 |
+| `DoS Slowhttptest` | 3.699 | 745 | 783 |
+| `DoS slowloris` | 3.762 | 820 | 790 |
 | `FTP-Patator` | 4.171 | 919 | 841 |
 | `Heartbleed` | **7** | **2** | **2** |
 | `Infiltration` | **31** | **3** | **2** |
-| `PortScan` | 1.278 | 287 | 285 |
+| `PortScan` | 1.278 | 286 | 285 |
 | `SSH-Patator` | 2.252 | 493 | 474 |
 | `Web Attack - Brute Force` | 988 | 251 | 231 |
 | `Web Attack - Sql Injection` | **15** | **3** | **3** |
@@ -49,35 +49,40 @@ Ba nhãn hiếm đều có mặt trong cả ba tập. Kết quả recall trên t
 
 ## 3. Kết quả trước và sau khi giới hạn giá trị
 
-Với ba cột độ dài, tính cận trên bằng `quantile_disc(..., 0.999)` trên các giá trị không âm của **train**. Dùng cùng cận dưới `0` và cận trên đã học cho cả ba tập. Với `Flow Duration`, đưa giá trị âm về `0`. Bảng dưới đây tính trên **2.313.244 luồng** sau khi xử lý mâu thuẫn nhãn.
+Winsorize ba cột độ dài với cận trên `quantile_disc(..., 0.999)` học từ các giá trị không âm của **train**. Sau mỗi lượt lọc vector trùng, tính lại cận từ các dòng nguồn của train còn lại. Dùng cùng cận dưới `0` và cận trên đã học cho cả ba tập. Với `Flow Duration`, đưa giá trị âm về `0`. Bảng dưới đây tính trên **2.289.995 luồng** cuối cùng.
 
 | Đặc trưng | Min / max trước | Min / max sau | Dưới cận | Trên cận | Luồng thay đổi |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `Fwd Header Length` | −32.212.234.632 / 4.644.908 | 0 / 8.480 | 35 | 2.304 | 2.339 |
-| `Bwd Header Length` | −1.073.741.320 / 5.838.440 | 0 / 12.456 | 22 | 2.333 | 2.355 |
+| `Fwd Header Length` | −32.212.234.632 / 4.644.908 | 0 / 8.544 | 35 | 2.283 | 2.318 |
+| `Bwd Header Length` | −1.073.741.320 / 5.838.440 | 0 / 12.632 | 22 | 2.302 | 2.324 |
 | `Fwd Seg Size Min` | −536.870.661 / 138 | 0 / 44 | 35 | 358 | 393 |
 | `Flow Duration` | −13 / 119.999.998 | 0 / 119.999.998 | 88 | — | 88 |
 
-Có **3.087 luồng riêng biệt** thay đổi ở ít nhất một trong bốn đặc trưng. Tổng số luồng sau biến đổi vẫn là **2.313.244**. Đã đối chiếu từng dòng trong Parquet đầu ra với dòng nguồn cho bốn đặc trưng và xác nhận tất cả giá trị khớp quy tắc. CSV ghi min, max, số dòng dưới cận, trên cận và số dòng thay đổi theo từng tập, tệp nguồn, nhãn và đặc trưng. [Bảng đối chiếu trước/sau](Ngay_03_full_scope_clipping.csv)
+Có **3.054 luồng riêng biệt** thay đổi ở ít nhất một trong bốn đặc trưng. Đối chiếu từng dòng trong Parquet đầu ra với dòng nguồn cho bốn đặc trưng cho thấy tất cả giá trị khớp quy tắc. CSV ghi min, max, số dòng dưới cận, trên cận và số dòng thay đổi theo từng tập, tệp nguồn, nhãn và đặc trưng. [Bảng đối chiếu trước/sau](Ngay_03_full_scope_clipping.csv)
 
-Riêng `Fwd Header Length`, độ lệch chuẩn tính trên train giảm từ khoảng **27.287.402,92** xuống **430,75** sau giới hạn. Các giá trị âm cực đoan là bất thường quan sát được trong bản Cleaned V3 của đồ án. Ngưỡng phân vị là quy tắc tiền xử lý và có thể giới hạn cả một số luồng có giá trị lớn hợp lệ. Các vấn đề về trích xuất đặc trưng của CICIDS2017 đã được mô tả trong nghiên cứu của Engelen và cộng sự. [Tài liệu phân tích CICIDS2017](https://intrusion-detection.distrinet-research.be/WTMC2021/extended_doc.html)
+Riêng `Fwd Header Length`, độ lệch chuẩn trên train cuối giảm từ khoảng **27.466.211,22** xuống **434,56** sau giới hạn. Các giá trị âm cực đoan là bất thường quan sát được trong bản Cleaned V3 của đồ án. Ngưỡng phân vị có thể giới hạn cả một số luồng có giá trị lớn hợp lệ. [Tài liệu phân tích CICIDS2017](https://intrusion-detection.distrinet-research.be/WTMC2021/extended_doc.html)
 
 ## 4. Kiểm tra tệp chia và bộ tiền xử lý
 
 Tải lại Parquet và bộ tiền xử lý để kiểm tra. Có **0 định danh nguồn trùng**, **0 nhãn hoặc mã đích sai quy tắc**, **0 `group_id` xuất hiện ở nhiều tập** và **0 vector đặc trưng cùng giá trị lưu trong Parquet xuất hiện ở nhiều tập sau khi giới hạn**.
 
-Dùng `StandardScaler.partial_fit()` theo lô tối đa 65.536 dòng trên **1.619.987 luồng train đã giới hạn giá trị**. Đã tải lại Joblib và biến đổi thử 256 dòng từ mỗi tập. Cả ba lô đều có kích thước `256 × 77` và toàn bộ giá trị hữu hạn.
+Kiểm tra cả 77 giá trị của đầu vào `float32` sau clip cho Random Forest và sau chuẩn hóa cho MLP. Loại toàn bộ nhóm có cả Benign và Attack. Với nhóm còn lại xuất hiện ở nhiều tập, ưu tiên **test → validation → train**. Lượt đầu của Random Forest tìm được **15.276 vector giao nhau** và **39 nhóm mâu thuẫn** tính trên toàn bộ dữ liệu. Các lượt sau chuẩn hóa MLP phát hiện thêm lần lượt **194**, **9** và **7** vector giao nhau, với tổng cộng **303 luồng** bị loại ở bước này.
 
-**Kiểm tra bổ sung ở độ chính xác `float32`.** Khi ép cả 77 cột sang `float32` theo cách các script huấn luyện cũ đọc dữ liệu, xuất hiện **15.276 vector giống hệt nhau ở nhiều tập**, trong đó **15 vector** có cả hai giá trị `target`. Có **6.937 vector** xuất hiện ở cả train và test, tính cả các vector có mặt trong cả ba tập. Đây là kiểm tra riêng của biểu diễn đầu vào mô hình. Dataset Ngày 3 giữ nguyên cách chia đã chốt theo vector gốc. Giao thức Ngày 4 cần xử lý giao nhau ở biểu diễn dùng để huấn luyện trước khi dùng các tập này để đo hiệu năng.
+| Đầu vào cuối | Vector trùng giữa các tập | Vector có cả Benign và Attack |
+| --- | ---: | ---: |
+| Random Forest sau clip và ép `float32` | 0 | 0 |
+| MLP sau `StandardScaler` trên `float32` | 0 | 0 |
+
+Dùng `StandardScaler.partial_fit()` theo lô tối đa 65.536 dòng trên **1.598.963 luồng train đã giới hạn giá trị và ép `float32`**. Tải lại Joblib và thử 256 dòng từ mỗi tập. Cả ba lô có kích thước `256 × 77` và toàn bộ giá trị hữu hạn.
 
 ## 5. Tệp bàn giao và cách tái lập
 
 | Tệp | Vai trò |
 | --- | --- |
 | `data/cicids2017_full_scope_split.parquet` | 77 đặc trưng đã xử lý và các cột nhãn, nguồn, nhóm, phân vùng. |
-| `data/mlp_preprocessing_full_scope.joblib` | Danh sách đặc trưng, `StandardScaler`, các cận đã chốt, seed và số luồng từng tập. |
+| `data/mlp_preprocessing_full_scope.joblib` | Danh sách đặc trưng, `StandardScaler`, cận clip, seed, số luồng từng tập và kết quả từng lượt lọc. |
 | [Ngay_03_full_scope_clipping.csv](Ngay_03_full_scope_clipping.csv) | Bảng trước/sau theo tập, tệp, nhãn và đặc trưng. |
-| [prepare_full_scope.py](../experiment/prepare_full_scope.py) | Ghép dữ liệu, xử lý nhóm mâu thuẫn, chia tập, giới hạn giá trị, lưu kết quả và kiểm tra tải lại. |
+| [prepare_full_scope.py](../experiment/prepare_full_scope.py) | Ghép dữ liệu, chia tập, clip, lọc trùng ở hai đầu vào mô hình và xác nhận kết quả. |
 
 Môi trường chạy dùng Python 3.14.8, DuckDB 2.0.1, PyArrow 26.0.1, NumPy 2.5.4, scikit-learn 1.9.1 và Joblib 1.6.0. Chạy từ thư mục gốc của repo để tạo lại các tệp.
 

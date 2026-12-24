@@ -74,10 +74,13 @@
 
 1. Ghép 2.313.810 luồng từ 8 tệp theo kiểu cột thống nhất đã chốt ở Ngày 2. Nhóm bản ghi theo 77 đặc trưng. Loại các nhóm có cùng vector đặc trưng nhưng chứa cả Benign và Attack. Ghi số luồng bị loại theo tệp và nhãn gốc.
 2. Chia khoảng 70% train, 15% validation và 15% test theo `group_id`. Giữ toàn bộ bản ghi trong mỗi nhóm ở cùng một tập. Lưu seed, định danh bản ghi và phân bố nhãn từng tập. Kiểm tra số mẫu của `Infiltration`, `Heartbleed` và `Web Attack - Sql Injection` trong cả ba tập rồi ghi nhận các ô có 0 mẫu.
-3. Dùng chung danh sách đặc trưng và quy tắc xử lý giá trị thiếu/vô hạn cho hai mô hình. Nếu quy tắc cần tham số, học từ train rồi áp dụng cho validation và test. MLP chuẩn hóa thêm bằng `StandardScaler` học từ train. Lưu bộ tiền xử lý để chạy lại lúc đánh giá.
-4. Chạy thử đọc, tiền xử lý và tạo một batch mẫu. Đối chiếu số dòng và nhãn với tập đã làm sạch. Báo cáo tỷ lệ chia thực tế và kiểm tra giao nhau theo mã bản ghi và vector đặc trưng giữa các tập.
+3. Dùng chung 77 đặc trưng và quy tắc tiền xử lý cho hai mô hình. Kiểm tra giá trị thiếu/vô hạn. Chặn dưới ở `0` cho `Flow Duration`. Winsorize `Fwd Header Length`, `Bwd Header Length` và `Fwd Seg Size Min` với cận dưới `0` và cận trên là phân vị **99,9%** (`quantile_disc`) của các giá trị không âm trên train. Áp dụng cùng cận cho cả ba tập. MLP chuẩn hóa thêm bằng `StandardScaler` học từ ma trận `float32` của train sau clip.
+4. Kiểm tra trùng theo đúng 77 giá trị đầu vào của Random Forest (sau clip và ép `float32`) và MLP (sau `StandardScaler`). Với từng biểu diễn, loại toàn bộ nhóm chứa cả Benign và Attack. Với các nhóm còn lại xuất hiện ở nhiều tập, giữ các luồng ở tập có ưu tiên cao nhất theo thứ tự **test → validation → train**. Giữ các bản ghi của mỗi nhóm nguồn trong phân vùng đã gán. Sau mỗi lượt lọc, học lại cận clip và scaler từ train còn lại rồi kiểm tra lại cả hai biểu diễn cho đến khi có **0 vector trùng giữa các tập** và **0 nhóm mâu thuẫn nhãn**.
+5. Lưu Parquet, bộ tiền xử lý và kết quả từng lượt lọc. Tải lại và kiểm tra một lô mỗi tập, đối chiếu số luồng bị loại, tỷ lệ chia thực tế, định danh nguồn và phân bố nhãn. Dùng cùng tập bản ghi cuối cùng cho MLP và Random Forest ở Ngày 4.
 
-**Tổng kết cuối ngày.** Có `data/cicids2017_full_scope_split.parquet`, mã tiền xử lý chạy được, bảng đếm nhãn từng tập (kèm cảnh báo cỡ mẫu cho ba nhãn siêu hiếm), kết quả kiểm tra rò rỉ do bản ghi trùng.
+**Tổng kết cuối ngày.** Có `data/cicids2017_full_scope_split.parquet`, `data/mlp_preprocessing_full_scope.joblib`, bảng đếm nhãn từng tập kèm cảnh báo cỡ mẫu và kết quả xác nhận không có vector trùng giữa các tập ở đầu vào của cả hai mô hình.
+
+**Kết quả đã chốt.** Train **1.598.963**, validation **344.201**, test **346.831**. Cận cuối của `Fwd Header Length` là **0–8.544**. Cả hai đầu vào có **0 vector trùng giữa các tập**. [Báo cáo Ngày 3](report/Ngay_03_full_scope.md)
 
 ## Ngày 4 — Huấn luyện DNN và dựng đối chứng ML trên dữ liệu đầy đủ
 

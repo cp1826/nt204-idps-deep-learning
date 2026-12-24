@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import duckdb
 import joblib
 import numpy as np
+import pyarrow as pa
 import pyarrow.dataset as ds
 import pyarrow.parquet as pq
 from sklearn.preprocessing import StandardScaler
@@ -45,7 +46,7 @@ def prepare_partitions(db, features):
         HAVING min(Label = 'Benign') <> max(Label = 'Benign')
     """)
     db.execute(f"""
-        CREATE TEMP VIEW partitioned AS
+        CREATE TEMP TABLE initial_partitions AS
         WITH grouped AS (
             SELECT {feature_sql},
                 CASE
@@ -68,16 +69,22 @@ def prepare_partitions(db, features):
                  ELSE 'test' END AS split
         FROM bucketed
     """)
+    db.execute("""
+        CREATE TEMP TABLE excluded (source_file VARCHAR, source_row BIGINT);
+        CREATE TEMP VIEW partitioned AS
+        SELECT initial_partitions.* FROM initial_partitions
+        ANTI JOIN excluded USING (source_file, source_row)
+    """)
 
 
 def clipping_plan(db):
     bounds = {}
     for feature in LENGTH_FEATURES:
         field = column(feature)
-        upper = db.execute(f"""
+        [(upper,)] = db.execute(f"""
             SELECT quantile_disc({field}, ?)
             FROM partitioned WHERE split = 'train' AND {field} >= 0
-        """, [UPPER_PERCENTILE]).fetchone()[0]
+        """, [UPPER_PERCENTILE]).fetchall()
         if upper is None:
             raise ValueError(f"No nonnegative training values for {feature}")
         bounds[feature] = {"lower": 0, "upper": int(upper)}
@@ -128,7 +135,10 @@ def write_clipping_log(db, path, bounds, expressions):
 
 
 def feature_matrix(batch):
-    return np.column_stack([values.to_numpy(zero_copy_only=False) for values in batch.columns])
+    return np.column_stack([
+        values.to_numpy(zero_copy_only=False).astype(np.float32, copy=False)
+        for values in batch.columns
+    ])
 
 
 def fit_scaler(dataset, features):
@@ -140,6 +150,102 @@ def fit_scaler(dataset, features):
         if batch.num_rows:
             scaler.partial_fit(feature_matrix(batch))
     return scaler
+
+
+def write_mlp_input(dataset, path, features, scaler):
+    metadata = ["source_file", "source_row", "split", "target"]
+    schema = pa.schema([
+        *(pa.field(name, pa.float32()) for name in features),
+        *(dataset.schema.field(name) for name in metadata),
+    ])
+    with pq.ParquetWriter(path, schema, compression="zstd") as writer:
+        for batch in dataset.to_batches(columns=[*features, *metadata], batch_size=BATCH_SIZE):
+            values = feature_matrix(batch.select(features))
+            transformed = scaler.transform(values, copy=False)
+            if transformed.dtype != np.float32 or not np.isfinite(transformed).all():
+                raise ValueError("MLP input must contain finite float32 values")
+            writer.write_batch(pa.RecordBatch.from_arrays([
+                *(pa.array(transformed[:, index]) for index in range(len(features))),
+                *(batch[name] for name in metadata),
+            ], schema=schema))
+
+
+def filter_collisions(db, relation, features, model):
+    fields = ", ".join(map(column, features))
+    # Both the RF cast and the output of StandardScaler for MLP use float32.
+    casts = [f"CAST({column(name)} AS FLOAT)" for name in features]
+    fingerprint = f"hash({', '.join(casts)})"
+    vector = ", ".join(f"{cast} AS {column(name)}" for name, cast in zip(features, casts))
+    db.execute(f"""
+        CREATE OR REPLACE TEMP TABLE input_collisions AS
+        WITH repeated AS (
+            SELECT {fingerprint} AS fingerprint FROM {relation}
+            GROUP BY fingerprint HAVING count(*) > 1
+        ), candidates AS (
+            SELECT {vector}, source_file, source_row, split, target,
+                   CASE split WHEN 'test' THEN 2 WHEN 'validation' THEN 1 ELSE 0 END AS priority
+            FROM {relation}
+            WHERE {fingerprint} IN (SELECT fingerprint FROM repeated)
+        ), membership AS (
+            SELECT source_file, source_row, split, priority,
+                   max(priority) OVER vector AS keep_priority,
+                   min(priority) OVER vector <> max(priority) OVER vector AS shared,
+                   min(target) OVER vector <> max(target) OVER vector AS mixed,
+                   row_number() OVER vector AS member
+            FROM candidates WINDOW vector AS (PARTITION BY {fields})
+        )
+        SELECT * FROM membership WHERE shared OR mixed
+    """)
+    [(shared, mixed)] = db.execute("""
+        SELECT coalesce(count_if(shared AND member = 1), 0),
+               coalesce(count_if(mixed AND member = 1), 0)
+        FROM input_collisions
+    """).fetchall()
+    removed = dict.fromkeys(SPLITS, 0)
+    removed.update(db.execute("""
+        SELECT split, count(*) FROM input_collisions
+        WHERE mixed OR priority < keep_priority GROUP BY split
+    """).fetchall())
+    db.execute("""
+        INSERT INTO excluded SELECT source_file, source_row FROM input_collisions
+        WHERE mixed OR priority < keep_priority
+    """).fetchall()
+    result = {"model": model, "shared_vectors": shared, "mixed_vectors": mixed, "removed": removed}
+    print(json.dumps(result), flush=True)
+    return result
+
+
+def prepare_model_inputs(db, features, parquet_path):
+    history = []
+    mlp_path = parquet_path.with_name("mlp_input.parquet")
+    while True:
+        bounds, expressions = clipping_plan(db)
+        print(f"Train-fitted clipping bounds: {bounds}", flush=True)
+        values = ", ".join(
+            f"{expressions[name]} AS {column(name)}" if name in expressions else column(name)
+            for name in features
+        )
+        db.sql(f"""
+            SELECT {values}, Label, target, source_file, source_row, group_id, split FROM partitioned
+        """).create_view("clipped", replace=True)
+        rf = filter_collisions(db, "clipped", features, "Random Forest")
+        history.append(rf)
+        if any(rf["removed"].values()):
+            continue
+
+        db.sql("SELECT * FROM clipped ORDER BY source_file, source_row").write_parquet(
+            str(parquet_path), compression="zstd", row_group_size=BATCH_SIZE
+        )
+        dataset = ds.dataset(parquet_path, format="parquet")
+        scaler = fit_scaler(dataset, features)
+        write_mlp_input(dataset, mlp_path, features, scaler)
+        db.from_parquet(str(mlp_path)).create_view("mlp_input", replace=True)
+        mlp = filter_collisions(db, "mlp_input", features, "MLP")
+        history.append(mlp)
+        if not any(mlp["removed"].values()):
+            if any(result["shared_vectors"] or result["mixed_vectors"] for result in (rf, mlp)):
+                raise ValueError("The final model inputs contain shared or conflicting feature vectors")
+            return bounds, expressions, scaler, history
 
 
 def verify_partitions(db, parquet_path, features, source_rows):
@@ -156,9 +262,10 @@ def verify_partitions(db, parquet_path, features, source_rows):
     conflict_rows, = db.execute(f"""
         SELECT count(*) FROM source SEMI JOIN conflicts USING ({', '.join(map(column, features))})
     """).fetchone()
+    excluded_rows, = db.execute("SELECT count(*) FROM excluded").fetchone()
     retained = sum(split_sizes.values())
-    if retained != source_rows - conflict_rows:
-        raise ValueError("Partition sizes do not reconcile with source and conflicting rows")
+    if retained != source_rows - conflict_rows - excluded_rows:
+        raise ValueError("Partition sizes do not reconcile with source and excluded rows")
 
     duplicate_ids, invalid_labels = db.execute("""
         SELECT count(*) - count(DISTINCT (source_file, source_row)),
@@ -191,6 +298,7 @@ def verify_partitions(db, parquet_path, features, source_rows):
     """).fetchall()
     print(json.dumps({
         "source_rows": source_rows, "conflict_groups": conflict_groups, "conflict_rows": conflict_rows,
+        "excluded_at_model_input": excluded_rows,
         "split_rows": split_rows, "label_rows": label_rows,
         "duplicate_ids": duplicate_ids, "invalid_labels": invalid_labels,
         "shared_groups": shared_groups, "shared_processed_fingerprints": shared_vectors,
@@ -199,29 +307,17 @@ def verify_partitions(db, parquet_path, features, source_rows):
 
 
 def prepare_outputs(sources, features, parquet_path, preprocessing_path, audit_path):
-    with duckdb.connect(config={"threads": 4}) as db:
+    with duckdb.connect(config={"threads": 4, "temp_directory": str(parquet_path.parent / "spill")}) as db:
         db.from_parquet(
             [str(path) for path in sources], filename=True, file_row_number=True, union_by_name=True
         ).create_view("source")
         source_rows, = db.execute("SELECT count(*) FROM source").fetchone()
         print(f"Grouping {source_rows:,} source rows and preparing the split", flush=True)
         prepare_partitions(db, features)
-        bounds, expressions = clipping_plan(db)
-        print(f"Train-fitted clipping bounds: {bounds}", flush=True)
+        bounds, expressions, scaler, history = prepare_model_inputs(db, features, parquet_path)
         write_clipping_log(db, audit_path, bounds, expressions)
-
-        values = ", ".join(
-            f"{expressions[name]} AS {column(name)}" if name in expressions else column(name)
-            for name in features
-        )
-        db.sql(f"""
-            SELECT {values}, Label, target, source_file, source_row, group_id, split FROM partitioned
-        """).write_parquet(str(parquet_path), compression="zstd", row_group_size=BATCH_SIZE)
-        print("Checking the saved Parquet and fitting StandardScaler on train", flush=True)
         split_sizes = verify_partitions(db, parquet_path, features, source_rows)
 
-    dataset = ds.dataset(parquet_path, format="parquet")
-    scaler = fit_scaler(dataset, features)
     if not np.all(scaler.n_samples_seen_ == split_sizes["train"]):
         raise ValueError("StandardScaler did not learn from exactly the training partition")
 
@@ -229,8 +325,10 @@ def prepare_outputs(sources, features, parquet_path, preprocessing_path, audit_p
         "features": features, "scaler": scaler, "clip_bounds": bounds,
         "upper_percentile": UPPER_PERCENTILE, "split_seed": SEED,
         "split_sizes": split_sizes, "dataset": DATASET.name,
+        "input_vector_audit": history,
     }, preprocessing_path)
     restored = joblib.load(preprocessing_path)
+    dataset = ds.dataset(parquet_path, format="parquet")
     for split in SPLITS:
         sample = dataset.head(256, columns=features, filter=ds.field("split") == split)
         values = feature_matrix(sample)
