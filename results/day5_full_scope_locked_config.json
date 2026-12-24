@@ -1,0 +1,39 @@
+{
+  "dataset": "data/cicids2017_full_scope_split.parquet",
+  "threshold_selection_split": "validation",
+  "validation_rows": 344201,
+  "decision_rule": "p_attack >= threshold",
+  "primary_threshold_rule": "Max F1",
+  "models": {
+    "MLP": {
+      "checkpoint": "checkpoints/day4_mlp_full_scope.joblib",
+      "sha256": "c12fe030ff045938c958325a7e5557ef5c9f6ea5bd93201d6647adcf6cf84edc",
+      "validation_scores": "results/day4_mlp_full_scope_validation.parquet",
+      "thresholds": {
+        "Max F1": 0.5190425515174866,
+        "Max recall @ FPR <= 1%": 0.07030357420444489
+      }
+    },
+    "Random Forest": {
+      "checkpoint": "checkpoints/day4_rf_full_scope.joblib",
+      "sha256": "5ab63d72c5d5fdd796c240d8a3ae1ea59404fe8098607f5c6075f63fe8e2ad9a",
+      "validation_scores": "results/day4_rf_full_scope_validation.parquet",
+      "thresholds": {
+        "Max F1": 0.413237077798277,
+        "Max recall @ FPR <= 1%": 0.030614762522506014
+      }
+    }
+  },
+  "demo": {
+    "model": "MLP",
+    "threshold_rule": "Max F1",
+    "IDS": {
+      "above_or_at_threshold": "Alert and Allow",
+      "below_threshold": "Allow"
+    },
+    "IPS": {
+      "above_or_at_threshold": "Drop",
+      "below_threshold": "Allow"
+    }
+  }
+}

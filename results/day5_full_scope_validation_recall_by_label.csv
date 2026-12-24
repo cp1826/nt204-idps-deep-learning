@@ -1,0 +1,85 @@
+﻿model,rule,label,detected,flows,recall,note
+MLP,Threshold 0.50,Bot,96,205,0.4682926829268293,
+MLP,Threshold 0.50,DDoS,19233,19267,0.9982353246483625,
+MLP,Threshold 0.50,DoS GoldenEye,1570,1593,0.9855618330194601,
+MLP,Threshold 0.50,DoS Hulk,25619,26007,0.9850809397469912,
+MLP,Threshold 0.50,DoS Slowhttptest,737,745,0.9892617449664429,
+MLP,Threshold 0.50,DoS slowloris,816,820,0.9951219512195122,
+MLP,Threshold 0.50,FTP-Patator,911,919,0.9912948857453754,
+MLP,Threshold 0.50,Heartbleed,1,2,0.5,Ch? mang t?nh minh h?a v? c? m?u nh?
+MLP,Threshold 0.50,Infiltration,0,3,0.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+MLP,Threshold 0.50,PortScan,279,286,0.9755244755244755,
+MLP,Threshold 0.50,SSH-Patator,456,493,0.9249492900608519,
+MLP,Threshold 0.50,Web Attack - Brute Force,19,251,0.07569721115537849,
+MLP,Threshold 0.50,Web Attack - Sql Injection,0,3,0.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+MLP,Threshold 0.50,Web Attack - XSS,3,107,0.028037383177570093,
+MLP,Max F1,Bot,96,205,0.4682926829268293,
+MLP,Max F1,DDoS,19233,19267,0.9982353246483625,
+MLP,Max F1,DoS GoldenEye,1570,1593,0.9855618330194601,
+MLP,Max F1,DoS Hulk,25595,26007,0.9841581112777329,
+MLP,Max F1,DoS Slowhttptest,734,745,0.9852348993288591,
+MLP,Max F1,DoS slowloris,816,820,0.9951219512195122,
+MLP,Max F1,FTP-Patator,911,919,0.9912948857453754,
+MLP,Max F1,Heartbleed,1,2,0.5,Ch? mang t?nh minh h?a v? c? m?u nh?
+MLP,Max F1,Infiltration,0,3,0.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+MLP,Max F1,PortScan,279,286,0.9755244755244755,
+MLP,Max F1,SSH-Patator,456,493,0.9249492900608519,
+MLP,Max F1,Web Attack - Brute Force,19,251,0.07569721115537849,
+MLP,Max F1,Web Attack - Sql Injection,0,3,0.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+MLP,Max F1,Web Attack - XSS,3,107,0.028037383177570093,
+MLP,Max recall @ FPR <= 1%,Bot,172,205,0.8390243902439024,
+MLP,Max recall @ FPR <= 1%,DDoS,19248,19267,0.999013857891732,
+MLP,Max recall @ FPR <= 1%,DoS GoldenEye,1593,1593,1.0,
+MLP,Max recall @ FPR <= 1%,DoS Hulk,25883,26007,0.9952320529088322,
+MLP,Max recall @ FPR <= 1%,DoS Slowhttptest,739,745,0.9919463087248322,
+MLP,Max recall @ FPR <= 1%,DoS slowloris,818,820,0.9975609756097561,
+MLP,Max recall @ FPR <= 1%,FTP-Patator,915,919,0.9956474428726877,
+MLP,Max recall @ FPR <= 1%,Heartbleed,1,2,0.5,Ch? mang t?nh minh h?a v? c? m?u nh?
+MLP,Max recall @ FPR <= 1%,Infiltration,0,3,0.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+MLP,Max recall @ FPR <= 1%,PortScan,283,286,0.9895104895104895,
+MLP,Max recall @ FPR <= 1%,SSH-Patator,459,493,0.9310344827586207,
+MLP,Max recall @ FPR <= 1%,Web Attack - Brute Force,236,251,0.9402390438247012,
+MLP,Max recall @ FPR <= 1%,Web Attack - Sql Injection,2,3,0.6666666666666666,Ch? mang t?nh minh h?a v? c? m?u nh?
+MLP,Max recall @ FPR <= 1%,Web Attack - XSS,100,107,0.9345794392523364,
+Random Forest,Threshold 0.50,Bot,101,205,0.4926829268292683,
+Random Forest,Threshold 0.50,DDoS,19252,19267,0.9992214667566305,
+Random Forest,Threshold 0.50,DoS GoldenEye,1588,1593,0.9968612680477087,
+Random Forest,Threshold 0.50,DoS Hulk,25888,26007,0.9954243088399277,
+Random Forest,Threshold 0.50,DoS Slowhttptest,738,745,0.9906040268456375,
+Random Forest,Threshold 0.50,DoS slowloris,818,820,0.9975609756097561,
+Random Forest,Threshold 0.50,FTP-Patator,915,919,0.9956474428726877,
+Random Forest,Threshold 0.50,Heartbleed,1,2,0.5,Ch? mang t?nh minh h?a v? c? m?u nh?
+Random Forest,Threshold 0.50,Infiltration,0,3,0.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+Random Forest,Threshold 0.50,PortScan,283,286,0.9895104895104895,
+Random Forest,Threshold 0.50,SSH-Patator,455,493,0.922920892494929,
+Random Forest,Threshold 0.50,Web Attack - Brute Force,235,251,0.9362549800796812,
+Random Forest,Threshold 0.50,Web Attack - Sql Injection,0,3,0.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+Random Forest,Threshold 0.50,Web Attack - XSS,99,107,0.9252336448598131,
+Random Forest,Max F1,Bot,125,205,0.6097560975609756,
+Random Forest,Max F1,DDoS,19254,19267,0.9993252711890798,
+Random Forest,Max F1,DoS GoldenEye,1590,1593,0.9981167608286252,
+Random Forest,Max F1,DoS Hulk,25912,26007,0.996347137309186,
+Random Forest,Max F1,DoS Slowhttptest,738,745,0.9906040268456375,
+Random Forest,Max F1,DoS slowloris,819,820,0.998780487804878,
+Random Forest,Max F1,FTP-Patator,915,919,0.9956474428726877,
+Random Forest,Max F1,Heartbleed,2,2,1.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+Random Forest,Max F1,Infiltration,0,3,0.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+Random Forest,Max F1,PortScan,283,286,0.9895104895104895,
+Random Forest,Max F1,SSH-Patator,457,493,0.9269776876267748,
+Random Forest,Max F1,Web Attack - Brute Force,235,251,0.9362549800796812,
+Random Forest,Max F1,Web Attack - Sql Injection,0,3,0.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+Random Forest,Max F1,Web Attack - XSS,100,107,0.9345794392523364,
+Random Forest,Max recall @ FPR <= 1%,Bot,182,205,0.8878048780487805,
+Random Forest,Max recall @ FPR <= 1%,DDoS,19263,19267,0.9997923911351014,
+Random Forest,Max recall @ FPR <= 1%,DoS GoldenEye,1593,1593,1.0,
+Random Forest,Max recall @ FPR <= 1%,DoS Hulk,26007,26007,1.0,
+Random Forest,Max recall @ FPR <= 1%,DoS Slowhttptest,745,745,1.0,
+Random Forest,Max recall @ FPR <= 1%,DoS slowloris,820,820,1.0,
+Random Forest,Max recall @ FPR <= 1%,FTP-Patator,918,919,0.998911860718172,
+Random Forest,Max recall @ FPR <= 1%,Heartbleed,2,2,1.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+Random Forest,Max recall @ FPR <= 1%,Infiltration,3,3,1.0,Ch? mang t?nh minh h?a v? c? m?u nh?
+Random Forest,Max recall @ FPR <= 1%,PortScan,286,286,1.0,
+Random Forest,Max recall @ FPR <= 1%,SSH-Patator,492,493,0.9979716024340771,
+Random Forest,Max recall @ FPR <= 1%,Web Attack - Brute Force,250,251,0.9960159362549801,
+Random Forest,Max recall @ FPR <= 1%,Web Attack - Sql Injection,2,3,0.6666666666666666,Ch? mang t?nh minh h?a v? c? m?u nh?
+Random Forest,Max recall @ FPR <= 1%,Web Attack - XSS,104,107,0.9719626168224299,
