@@ -1,0 +1,5 @@
+﻿source_file,source_row,Label,target,p_attack,example,case_order,threshold,score_minus_threshold,Flow Duration,Total Fwd Packets,Total Backward Packets,Flow Bytes/s,Flow Packets/s
+Benign-Monday-no-metadata.parquet,332079,Benign,0,0.520322,FP closest to threshold,1,0.5190425515174866,0.0012794733047485352,6458,3,1,2787.24063177454,619.38680706101
+DoS-Wednesday-no-metadata.parquet,24772,Benign,0,0.99999833,FP highest score,2,0.5190425515174866,0.4809557795524597,3,2,0,930000000.0,666666.6667
+DoS-Wednesday-no-metadata.parquet,252838,DoS Hulk,1,0.5190319,FN closest to threshold in top missed label,3,0.5190425515174866,-1.0669231414794922e-05,8018,3,1,2244.948865,498.8775256
+Portscan-Friday-no-metadata.parquet,101919,PortScan,1,3.6231576e-15,FN lowest score,4,0.5190425515174866,-0.5190425515174829,161,1,1,596273.2919,12422.36025
