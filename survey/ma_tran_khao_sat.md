@@ -2,7 +2,7 @@
 
 **Đồ án NT204 · Ngày 8 · RQ1**
 
-Sáu công trình lấy từ danh sách Ngày 1. Ma trận dùng ba nhóm của phần giữa kỳ và ghi rõ đơn vị dự đoán, giao thức và điều kiện của từng kết quả. Với bài tổng quan, đơn vị khảo sát là công trình đã công bố. Cụm “không báo cáo” dùng cho thông tin vắng mặt trong toàn văn đã kiểm tra. Cụm “chưa xác minh” dùng khi bằng chứng hiện có chỉ đến tóm tắt hoặc trích đoạn. [Danh sách ban đầu](../report/archive/Ngay_01.md#3-kiểm-tra-quyền-truy-cập-sáu-bài-báo)
+Sáu công trình lấy từ danh sách Ngày 1. Ma trận dùng ba nhóm của phần giữa kỳ và ghi rõ đơn vị dự đoán, giao thức và điều kiện của từng kết quả. Với bài tổng quan, đơn vị khảo sát là công trình đã công bố. Cụm “không báo cáo” dùng cho thông tin vắng mặt trong toàn văn đã kiểm tra. Cụm “chưa xác minh” dùng khi bằng chứng hiện có chỉ đến tóm tắt hoặc trích đoạn. [Sáu công trình khảo sát](../report/Ngay_01_full_scope.md#3-sáu-công-trình-khảo-sát-và-mức-truy-cập)
 
 | Nhóm | Công trình | Dữ liệu và đơn vị dự đoán | Vai trò IDS/IPS | Giao thức đánh giá | Kết quả chính | Ưu điểm và hạn chế | Nguồn kiểm chứng |
 | --- | --- | --- | --- | --- | --- | --- | --- |

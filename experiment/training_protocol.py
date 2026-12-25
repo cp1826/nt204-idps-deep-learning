@@ -55,7 +55,7 @@ def read_training_split(protocol, split, expected_rows):
     narrow_training = protocol == "dos-ablation" and split == "train"
     if narrow_training:
         labels = ["Benign", *DOS_DDOS_LABELS]
-        query += " AND Label IN (SELECT unnest(?))"
+        query += " AND Label IN (SELECT unnest(?)) ORDER BY source_file, source_row"
         params.append(labels)
 
     rows = duckdb.execute(query, params).fetchdf()

@@ -74,29 +74,18 @@ def training_log_value(filename, pattern):
 
 def update_survey(text, friday_comparison):
     ddos = friday_comparison.loc["Random Forest", MAX_F1, "DDoS"]
-    old_finding = (
-        "Trong đồ án, RF đạt recall **63,5251%** khi giữ riêng Friday. "
-        "Phép thử đồng thời thay đổi ngày thu thập và đưa họ DDoS chưa thấy vào test."
+    finding_pattern = (
+        r"Trong đợt tám tệp, recall DDoS của RF tại Max F1 giảm từ \*\*\d+,\d+%\*\* "
+        r"trên test chia theo nhóm xuống \*\*\d+,\d+%\*\* khi giữ riêng ba tệp Friday\."
     )
-    new_finding = (
+    finding = (
         f"Trong đợt tám tệp, recall DDoS của RF tại Max F1 giảm từ **{percent(ddos.day6_rate)}** "
-        f"trên test chia theo nhóm xuống **{percent(ddos.day8_rate)}** khi giữ riêng ba tệp Friday. "
-        "Phép thử thay đổi đồng thời ngày thu thập, các họ tấn công có trong train và thành phần test."
+        f"trên test chia theo nhóm xuống **{percent(ddos.day8_rate)}** khi giữ riêng ba tệp Friday."
     )
-    if old_finding in text:
-        text = text.replace(old_finding, new_finding, 1)
-    elif new_finding not in text:
+    survey, matches = re.subn(finding_pattern, finding, text)
+    if matches != 1:
         raise ValueError("The Friday paragraph in the survey has changed; review it before updating")
-    return text.replace(
-        "[Dữ liệu MLP Ngày 3](../report/archive/Ngay_03.md)",
-        "[Dữ liệu MLP Ngày 3](../report/Ngay_03_full_scope.md)",
-    ).replace(
-        "[Kiểm thử Friday](../report/Ngay_08.md#3-kiểm-thử-theo-thứ-tự-ngày-thu-thập)",
-        "[Kiểm thử Friday](../report/Ngay_08_full_scope.md#4-rq4--đánh-giá-khi-giữ-riêng-friday)",
-    ).replace(
-        "[Mô phỏng Ngày 7](../report/Ngay_07.md)",
-        "[Mô phỏng Ngày 7](../report/Ngay_07_full_scope.md)",
-    )
+    return survey
 
 
 def make_report():
@@ -302,8 +291,17 @@ Lượt ablation giữ toàn bộ luồng Benign trong train chia theo nhóm và
 
 ## 6. Hướng phát triển từ kết quả
 
+### Kiểm tra thăm dò các nhóm đặc trưng
+
+Trong lượt thăm dò Benign/DoS/DDoS trên ba tệp, phép quét đơn biến lấy giá trị lớn hơn giữa ROC-AUC và 1 − ROC-AUC của mỗi đặc trưng trên validation. Cả 77 đặc trưng đều dưới 0,97 theo thước đo này và ba đặc trưng đứng đầu thuộc nhóm IAT (khoảng thời gian giữa các gói). Chỉ số đơn biến cho biết khả năng phân biệt của từng cột và có thể bỏ sót tương tác giữa các cột.
+
+Khi huấn luyện lại Random Forest sau khi bỏ 14 cột IAT và chọn lại ngưỡng Max F1, F1 trên validation thay đổi từ **0,998312** lên **0,998397**, còn FPR tăng từ **0,0338%** lên **0,0670%**. Hai kết quả thăm dò này gợi ý lặp lại phép loại nhóm đặc trưng trên phân vùng 8 tệp và Friday, với cùng quy tắc chọn ngưỡng từ validation. Đối chiếu AP, recall theo nhãn và FPR trên test để thấy sự đánh đổi.
+
+### Phép thử tiếp theo
+
 - **Đo riêng ảnh hưởng của ngày thu thập và họ tấn công.** Khi có tập bổ sung với cùng họ Attack thu ở nhiều ngày, tạo một phép thử theo ngày với các họ xuất hiện ở cả train và test. Thực hiện thêm một phép thử giữ riêng họ Attack trong điều kiện thu thập tương đương. Báo cáo recall theo họ và FPR bên cạnh chỉ số tổng hợp.
-- **Đánh giá độ bao phủ nhãn và chi phí chặn nhầm.** Bổ sung mẫu Bot, PortScan và Web Attack qua các phiên thu thập độc lập. Dùng validation để chọn điểm vận hành theo chi phí của từng loại lỗi, rồi đo lại tỷ lệ Attack bị Drop và Benign bị Drop trên một tập giữ riêng.
+- **Đánh giá chính sách phản ứng theo chi phí chặn nhầm.** Bổ sung mẫu Bot, PortScan và Web Attack qua các phiên thu thập độc lập. So sánh chính sách Drop tại Max F1 với chính sách cảnh báo ở ngưỡng thấp và Drop ở ngưỡng cao. Chọn ngưỡng trên validation rồi dùng cùng các điểm MLP trên một tập giữ riêng để đo tỷ lệ Drop theo nhãn, tỷ lệ Benign bị Drop và số cảnh báo.
+- **Đo thời gian phản ứng đầu cuối.** Ghi thời điểm quan sát luồng, hoàn tất trích đặc trưng, sinh điểm và xác nhận thực hiện hành động. Báo cáo p50/p95 từ lúc quan sát đến lúc phản ứng và thông lượng theo luồng mỗi giây. [Đo suy luận Ngày 6](Ngay_06_full_scope.md#4-độ-trễ-suy-luận-p50p95) · [Đo quyết định Ngày 7](Ngay_07_full_scope.md#4-thời-gian-ra-quyết-định)
 
 ## 7. Lệnh PowerShell đã thực thi
 

@@ -1,3 +1,0 @@
-model,batch_size,warmup,trials,cpu_threads,sample_seed,timed_operation,p50_ms,p95_ms,processor,scikit_learn
-MLP,1,100,1000,1,42,predict_proba,0.07515,0.09151499999999999,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",1.9.1
-Random Forest,1,100,1000,1,42,predict_proba,1.11745,1.201095,"Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",1.9.1

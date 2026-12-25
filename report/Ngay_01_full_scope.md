@@ -2,7 +2,7 @@
 
 **IDPS sử dụng Deep Learning · Đợt thực nghiệm trên 8 tệp**
 
-Đã chốt phạm vi IDPS cấp mạng và đề cương với bốn câu hỏi nghiên cứu. Kết quả đếm trực tiếp từ 8 tệp CIC-IDS2017 Cleaned V3 trong `data/` xác nhận **2.313.810 luồng**, gồm **1.977.318 Benign** và **336.492 Attack** thuộc 14 nhãn tấn công. Phần khảo sát kế thừa sáu công trình và kết quả kiểm tra nguồn từ đợt trước. [Kế hoạch 10 ngày](../Ke_hoach_10_ngay_NT204_IDPS.md) · [Ma trận khảo sát](../survey/ma_tran_khao_sat.md)
+Đã chốt phạm vi IDPS cấp mạng và đề cương với bốn câu hỏi nghiên cứu. Kết quả đếm trực tiếp từ 8 tệp CIC-IDS2017 Cleaned V3 trong `data/` xác nhận **2.313.810 luồng**, gồm **1.977.318 Benign** và **336.492 Attack** thuộc 14 nhãn tấn công. Phần khảo sát ghi lại sáu công trình và mức độ truy cập của từng nguồn. [Kế hoạch 10 ngày](../Ke_hoach_10_ngay_NT204_IDPS.md) · [Ma trận khảo sát](../survey/ma_tran_khao_sat.md)
 
 ## 1. Tổng quan
 
@@ -55,7 +55,9 @@ Theo hồ sơ khảo sát đã lập, bốn công trình có toàn văn đã đ�
 
 ## 4. Kiểm kê tám tệp CIC-IDS2017 Cleaned V3
 
-Dùng DuckDB đọc các tệp `data/*-no-metadata.parquet` và đếm theo tên tệp với giá trị `Label` đọc được. Kết quả bên dưới lấy từ lượt kiểm kê Ngày 1, trước khi chuẩn hóa nhãn, làm sạch và chia tập. Trong bảng, tên tệp được rút gọn bằng cách bỏ hậu tố `-no-metadata.parquet`. [Bản Cleaned trên Kaggle](https://www.kaggle.com/datasets/dhoogla/cicids2017) · [Bộ dữ liệu gốc](https://www.unb.ca/cic/datasets/ids-2017.html)
+Cả tám tệp nguồn có tên và kích thước khớp với danh mục Kaggle, tổng cộng **270.655.555 byte**. Mỗi tệp đều có dấu nhận dạng Parquet `PAR1` ở đầu và cuối. [Bản Cleaned trên Kaggle](https://www.kaggle.com/datasets/dhoogla/cicids2017) · [Bộ dữ liệu gốc](https://www.unb.ca/cic/datasets/ids-2017.html)
+
+Dùng DuckDB đọc các tệp `data/*-no-metadata.parquet` và đếm theo tên tệp với giá trị `Label` đọc được. Kết quả bên dưới lấy từ lượt kiểm kê Ngày 1, trước khi chuẩn hóa nhãn, làm sạch và chia tập. Trong bảng, tên tệp được rút gọn bằng cách bỏ hậu tố `-no-metadata.parquet`.
 
 | Tệp | Giá trị `Label` đọc được | Số luồng |
 | --- | --- | ---: |

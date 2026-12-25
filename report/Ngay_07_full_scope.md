@@ -7,7 +7,7 @@
 ## 1. Đầu vào và cách phát lại
 
 1. Đọc điểm `p_attack`, nhãn thật và định danh từ tệp điểm MLP Ngày 6. Kiểm tra định danh `(source_file, source_row)` duy nhất và sắp xếp theo cặp này để hai chế độ phát lại cùng bản ghi theo cùng thứ tự. Tập đầu vào gồm **50.687 Attack** và **296.144 Benign**. [Điểm MLP trên test](../results/day6_full_scope_mlp_test.parquet)
-2. Đọc ngưỡng **Max F1 của MLP** từ JSON khóa, có giá trị **`0.5190425515174866`**. Hàm `decide()` nhận điểm, ngưỡng và chế độ. Nhãn thật được dùng sau khi ghi quyết định để tính kết quả theo Attack và Benign. [JSON khóa Ngày 5](../results/day5_full_scope_locked_config.json) · [Quy tắc quyết định](../demo/replay_idps.py)
+2. Đọc ngưỡng **Max F1 của MLP** từ JSON khóa, có giá trị **`0.5190425515174866`**. Hàm `decide()` nhận điểm, ngưỡng và chế độ. Nhãn thật được dùng sau khi ghi quyết định để tính kết quả theo Attack và Benign. [JSON khóa Ngày 5](../results/day5_full_scope_locked_config.json) · [Quy tắc quyết định](../demo/replay_idps_full_scope.py)
 3. Chạy kiểm thử dưới, bằng và trên ngưỡng cùng một ca chặn nhầm từ test. Sau đó phát lại toàn bộ dữ liệu và lưu log riêng cho IDS và IPS. Mỗi log có tệp và dòng nguồn, thứ tự phát lại, điểm MLP, ngưỡng, chế độ, trạng thái cảnh báo, hành động, thời gian quyết định và nhãn để chấm. [Script phát lại 8 tệp](../demo/replay_idps_full_scope.py)
 
 | Điều kiện | IDS | IPS |

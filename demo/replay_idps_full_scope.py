@@ -8,11 +8,17 @@ from time import perf_counter_ns
 import numpy as np
 import pandas as pd
 
-from replay_idps import decide
-
-
 RESULTS = Path("results")
 RECORD_ID = ["source_file", "source_row"]
+
+
+def decide(p_attack, threshold, mode):
+    flagged = p_attack >= threshold
+    if mode == "IDS":
+        return flagged, "Allow"
+    if mode == "IPS":
+        return False, "Drop" if flagged else "Allow"
+    raise ValueError(f"Unknown mode: {mode}")
 
 
 def verify_cases(flows, threshold):

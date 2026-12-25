@@ -65,7 +65,7 @@
 
 1. Chốt dùng **cả 8 tệp**, không loại tệp hay nhãn nào — kể cả Infiltration, Heartbleed và Web Attack – Sql Injection (áp dụng cảnh báo cỡ mẫu khi báo cáo, như đã nêu ở phần Phạm vi). Giữ nhãn gốc để tính recall theo từng nhóm.
 2. **Chuẩn hóa ba nhãn WebAttacks.** Nhận diện nhãn theo tiền tố `Web Attack` và ba hậu tố `Brute Force`, `XSS`, `Sql Injection`. Ghi `ascii()` của các giá trị `Label` để đối chiếu ký tự, kiểm tra số dòng lần lượt là 1.470, 652 và 21, rồi chuẩn hóa thành `Web Attack - Brute Force`, `Web Attack - XSS` và `Web Attack - Sql Injection`. Xác nhận cả 2.143 luồng Attack của `WebAttacks-Thursday` đều được ánh xạ và giữ nguyên tổng số dòng.
-3. Kiểm tra tên và kiểu cột trên **cả 8 tệp**, báo cáo tỷ lệ thiếu/vô hạn, giá trị bất thường. Ghi phiên bản CIC-IDS2017 Cleaned và xác định các cột dùng làm đầu vào (các tệp khác nhau từng có lệch kiểu số nguyên ở một vài cột — cần rà đủ cho 8 tệp, không chỉ 3 tệp như lần đọc thử Ngày 1).
+3. Kiểm tra tên và kiểu cột trên **cả 8 tệp**, báo cáo tỷ lệ thiếu/vô hạn, giá trị bất thường và các cột có độ rộng kiểu số nguyên khác nhau giữa các tệp. Ghi phiên bản CIC-IDS2017 Cleaned và xác định các cột dùng làm đầu vào.
 4. Chốt DNN dạng MLP, Random Forest, tiêu chí chọn ngưỡng trên validation (Max F1 và Max recall với FPR ≤ 1%) và hai chế độ mô phỏng IDS/IPS.
 
 **Tổng kết cuối ngày.** Có bảng rà cột đầy đủ 8 tệp, quyết định chính thức giữ toàn bộ nhãn (kèm cảnh báo ba nhãn siêu hiếm), tên nhãn WebAttacks đã sửa encoding và xác nhận khớp số dòng, và bản mô tả giao thức đối chứng.

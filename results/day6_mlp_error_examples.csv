@@ -1,5 +1,0 @@
-source_file,source_row,Label,target,p_attack,example,threshold,score_minus_threshold,Flow Duration,Total Fwd Packets,Total Backward Packets,Flow Bytes/s,Flow Packets/s
-DoS-Wednesday,253970,DoS Hulk,1,0.657786,FN DoS Hulk closest to threshold,0.658966064453125,-0.0011800528,11986,4,1,2002.336059,417.1533456
-DoS-Wednesday,51388,DoS slowloris,1,0.6537143,FN DoS slowloris closest to threshold,0.658966064453125,-0.0052517653,76,1,1,105263.1579,26315.78947
-Benign-Monday,49377,Benign,0,0.65909076,FP closest to threshold,0.658966064453125,0.00012469292,48500,3,2,371.134020618557,103.092783505155
-DoS-Wednesday,363055,Benign,0,0.9998791,FP highest score,0.658966064453125,0.34091306,9250729,11,0,7.134572854,1.189095476

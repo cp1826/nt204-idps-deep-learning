@@ -1,3 +1,0 @@
-mode,flows,alerts,drops,attack_drops,benign_drops,attack_drop_rate,benign_drop_rate,p95_decision_us
-IDS,190130,48563,0,0,0,0.0,0.0,0.2
-IPS,190130,0,48563,48218,345,0.9905704953057912,0.0024389726622977242,0.2

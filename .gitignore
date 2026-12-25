@@ -16,3 +16,7 @@ __pycache__/
 .env.*
 !.env.example
 kaggle.json
+
+/.backup-ablation-63umwb3n/
+/.repro-ablation-ordered-31dabe23/
+/.repro-full-scope-c79a0ab7/

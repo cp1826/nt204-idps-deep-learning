@@ -41,8 +41,8 @@ Các lượt dùng 77 đặc trưng, seed 42 và scikit-learn 1.9.1. MLP dùng b
 | --- | --- | ---: | ---: | --- | ---: |
 | Friday | MLP | 1.419.906 | 304.989 | Epoch 9 (dừng ở 12), log loss 0,01098 | 321,2 giây |
 | Friday | Random Forest | 1.419.906 | 304.989 | 30 cây | 34,0 giây |
-| Ablation | MLP | 1.588.801 | 344.201 | Epoch 3 (dừng ở 6), log loss 0,08981 | 128,3 giây |
-| Ablation | Random Forest | 1.588.801 | 344.201 | 30 cây | 41,8 giây |
+| Ablation | MLP | 1.588.801 | 344.201 | Epoch 5 (dừng ở 8), log loss 0,08678 | 563,9 giây |
+| Ablation | Random Forest | 1.588.801 | 344.201 | 30 cây | 42,0 giây |
 
 Thời gian MLP tính đến sau khi lưu và kiểm tra đầu ra, còn thời gian Random Forest đo riêng `fit()`. Hai script RF đều xác nhận bản ghi validation khớp với MLP trong cùng giao thức. Khi kiểm tra lại bốn checkpoint, điểm MLP tái lập khớp từng dòng; sai khác tuyệt đối lớn nhất của điểm RF dưới **4 × 10⁻¹⁶**. [Log MLP Friday](../results/day8_friday_mlp_training.txt) · [Log RF Friday](../results/day8_friday_rf_training.txt) · [Log MLP ablation](../results/day8_dos_ablation_mlp_training.txt) · [Log RF ablation](../results/day8_dos_ablation_rf_training.txt)
 
@@ -65,19 +65,19 @@ Ngưỡng 0,50 là mốc đối chiếu. Chọn hai ngưỡng chính thức bằ
 
 | Mô hình | Ngưỡng | F1 | Recall Attack | FPR validation | AP | FP | FN |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| MLP | 0,50 | 0,961240 | 94,6983% | 0,4034% | 0,975264 | 1.184 | 2.688 |
-| MLP | Max F1 | 0,966572 | 94,3847% | 0,1578% | 0,975264 | 463 | 2.847 |
-| MLP | Ưu tiên recall | 0,948376 | 95,2762% | 0,9758% | 0,975264 | 2.864 | 2.395 |
-| Random Forest | 0,50 | 0,974798 | 95,2092% | 0,0228% | 0,986351 | 67 | 2.429 |
-| Random Forest | Max F1 | 0,976823 | 96,0967% | 0,1135% | 0,986351 | 333 | 1.979 |
-| Random Forest | Ưu tiên recall | 0,957363 | 96,9665% | 0,9680% | 0,986351 | 2.841 | 1.538 |
+| MLP | 0,50 | 0,965828 | 94,7121% | 0,2443% | 0,975425 | 717 | 2.681 |
+| MLP | Max F1 | 0,967643 | 94,4025% | 0,1237% | 0,975425 | 363 | 2.838 |
+| MLP | Ưu tiên recall | 0,948002 | 95,3275% | 0,9993% | 0,975425 | 2.933 | 2.369 |
+| Random Forest | 0,50 | 0,975223 | 95,2940% | 0,0235% | 0,981780 | 69 | 2.386 |
+| Random Forest | Max F1 | 0,977425 | 96,7949% | 0,2187% | 0,981780 | 642 | 1.625 |
+| Random Forest | Ưu tiên recall | 0,957123 | 97,0375% | 0,9901% | 0,981780 | 2.906 | 1.502 |
 
 | Giao thức | Mô hình | Ngưỡng Max F1 | Ngưỡng ưu tiên recall | Checkpoint | SHA-256 đã khóa |
 | --- | --- | ---: | ---: | --- | --- |
 | Friday | MLP | `0.4730038642883301` | `0.0791940987110138` | [day8_friday_mlp.joblib](../checkpoints/day8_friday_mlp.joblib) | `4f6754084cbf2bde4eb752af79225ae1bc726fc27240d89ab7671e95d2db42cf` |
 | Friday | Random Forest | `0.28870297144842405` | `0.038210643425336095` | [day8_friday_rf.joblib](../checkpoints/day8_friday_rf.joblib) | `06f6836a06a64a0018ed09046c94cda5b784816d62c0742ac444924d435c0e6c` |
-| Ablation | MLP | `0.7441005706787109` | `0.05218099430203438` | [day8_dos_ablation_mlp.joblib](../checkpoints/day8_dos_ablation_mlp.joblib) | `e42d4d19c42d85ed707869401f749a855d9d620fa28b996fc09c73108db589d2` |
-| Ablation | Random Forest | `0.15164541333251338` | `0.020689655172413793` | [day8_dos_ablation_rf.joblib](../checkpoints/day8_dos_ablation_rf.joblib) | `6f4cf09677a3858e308b36ecd38e26ef2c98d16cc4caf82faf55457ea0fb56b8` |
+| Ablation | MLP | `0.6830828785896301` | `0.06767575442790985` | [day8_dos_ablation_mlp.joblib](../checkpoints/day8_dos_ablation_mlp.joblib) | `c8b8d14a67a603e378fe6d053cb64baae85dea01d2883f7d8542fc8cf92228cd` |
+| Ablation | Random Forest | `0.08383310783669998` | `0.01905907354799137` | [day8_dos_ablation_rf.joblib](../checkpoints/day8_dos_ablation_rf.joblib) | `994e1932b778dd31818f07e99f621eede14c8db6892b39b4076f93c8ebf2e360` |
 
 Đã đối chiếu lại ngưỡng, số đếm validation và SHA-256 của bốn checkpoint. Các lệnh chấm test dùng giá trị đầy đủ trong JSON. [Chỉ số validation Friday](../results/day8_friday_validation_metrics.csv) · [Chỉ số validation ablation](../results/day8_dos_ablation_validation_metrics.csv) · [Khóa Friday](../results/day8_friday_locked_config.json) · [Khóa ablation](../results/day8_dos_ablation_locked_config.json)
 
@@ -141,50 +141,59 @@ Ngưỡng **Ưu tiên recall** được chọn với ngân sách FPR ≤ 1% trê
 
 ## 5. Ablation — Thu hẹp nhãn Attack khi huấn luyện
 
-Lượt ablation giữ toàn bộ luồng Benign trong train chia theo nhóm và chỉ giữ năm nhãn Attack `DDoS`, `DoS GoldenEye`, `DoS Hulk`, `DoS Slowhttptest`, `DoS slowloris`. Train giảm từ **1.598.963** xuống **1.588.801 luồng**, tức loại **10.162 luồng Attack** ngoài nhóm DoS/DDoS. Cả hai lượt dùng cùng tiền xử lý Ngày 3, cấu hình mô hình, seed, validation **344.201 luồng** và đúng cùng **346.831 bản ghi test**. MLP ablation giữ epoch **3**, Random Forest giữ 30 cây và fit trong **41,8 giây**. Mỗi mô hình ablation có ngưỡng riêng được chọn theo cùng quy tắc trên validation chung. Thiết kế này kiểm tra phạm vi nhãn dùng để fit mô hình, với tiền xử lý và validation giữ phạm vi đầy đủ. [Nhật ký MLP](../results/day8_dos_ablation_mlp_training.txt) · [Nhật ký RF](../results/day8_dos_ablation_rf_training.txt) · [Khóa ngưỡng ablation](../results/day8_dos_ablation_locked_config.json)
+Lượt ablation giữ toàn bộ luồng Benign trong train chia theo nhóm và chỉ giữ năm nhãn Attack `DDoS`, `DoS GoldenEye`, `DoS Hulk`, `DoS Slowhttptest`, `DoS slowloris`. Train giảm từ **1.598.963** xuống **1.588.801 luồng**, tức loại **10.162 luồng Attack** ngoài nhóm DoS/DDoS. Cả hai lượt dùng cùng tiền xử lý Ngày 3, cấu hình mô hình, seed, validation **344.201 luồng** và đúng cùng **346.831 bản ghi test**. MLP ablation giữ epoch **5**, Random Forest giữ 30 cây và fit trong **42,0 giây**. Mỗi mô hình ablation có ngưỡng riêng được chọn theo cùng quy tắc trên validation chung. Thiết kế này kiểm tra phạm vi nhãn dùng để fit mô hình, với tiền xử lý và validation giữ phạm vi đầy đủ. [Nhật ký MLP](../results/day8_dos_ablation_mlp_training.txt) · [Nhật ký RF](../results/day8_dos_ablation_rf_training.txt) · [Khóa ngưỡng ablation](../results/day8_dos_ablation_locked_config.json)
 
 | Mô hình | Ngưỡng | F1 | Recall Attack | FPR test | ROC-AUC | AP | FP | FN |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| MLP | Max F1 | 0,968016 | 94,6120% | 0,1479% | 0,984115 | 0,9768 | 438 | 2.731 |
-| MLP | Ưu tiên recall | 0,950808 | 95,4860% | 0,9185% | 0,984115 | 0,9768 | 2.720 | 2.288 |
-| Random Forest | Max F1 | 0,977648 | 96,2594% | 0,1131% | 0,993928 | 0,9868 | 335 | 1.896 |
-| Random Forest | Ưu tiên recall | 0,956931 | 97,0939% | 0,9985% | 0,993928 | 0,9868 | 2.957 | 1.473 |
+| MLP | Max F1 | 0,969172 | 94,6791% | 0,1202% | 0,983819 | 0,9771 | 356 | 2.697 |
+| MLP | Ưu tiên recall | 0,950340 | 95,5965% | 0,9563% | 0,983819 | 0,9771 | 2.832 | 2.232 |
+| Random Forest | Max F1 | 0,978006 | 96,9420% | 0,2229% | 0,990336 | 0,9826 | 660 | 1.550 |
+| Random Forest | Ưu tiên recall | 0,957229 | 97,1827% | 1,0042% | 0,990336 | 0,9826 | 2.974 | 1.428 |
 
 ### Đối chiếu trên cùng test tại Max F1
 
 | Mô hình | Nhóm | Chỉ số | Đầy đủ (Ngày 6) | Ablation DoS/DDoS | Chênh lệch (điểm %) |
 | --- | --- | --- | ---: | ---: | ---: |
-| MLP | Benign | FPR | 0,1408% (417/296.144) | 0,1479% (438/296.144) | +0,0071 |
-| MLP | Toàn bộ Attack | recall | 98,1672% (49.758/50.687) | 94,6120% (47.956/50.687) | -3,5552 |
-| MLP | DoS/DDoS | recall | 99,0563% (48.074/48.532) | 98,7452% (47.923/48.532) | -0,3111 |
-| MLP | Attack ngoài DoS/DDoS | recall | 78,1439% (1.684/2.155) | 1,5313% (33/2.155) | -76,6125 |
-| Random Forest | Benign | FPR | 0,0301% (89/296.144) | 0,1131% (335/296.144) | +0,0831 |
-| Random Forest | Toàn bộ Attack | recall | 99,3983% (50.382/50.687) | 96,2594% (48.791/50.687) | -3,1389 |
-| Random Forest | DoS/DDoS | recall | 99,7115% (48.392/48.532) | 99,8537% (48.461/48.532) | +0,1422 |
-| Random Forest | Attack ngoài DoS/DDoS | recall | 92,3434% (1.990/2.155) | 15,3132% (330/2.155) | -77,0302 |
+| MLP | Benign | FPR | 0,1408% (417/296.144) | 0,1202% (356/296.144) | -0,0206 |
+| MLP | Toàn bộ Attack | recall | 98,1672% (49.758/50.687) | 94,6791% (47.990/50.687) | -3,4881 |
+| MLP | DoS/DDoS | recall | 99,0563% (48.074/48.532) | 98,8214% (47.960/48.532) | -0,2349 |
+| MLP | Attack ngoài DoS/DDoS | recall | 78,1439% (1.684/2.155) | 1,3921% (30/2.155) | -76,7517 |
+| Random Forest | Benign | FPR | 0,0301% (89/296.144) | 0,2229% (660/296.144) | +0,1928 |
+| Random Forest | Toàn bộ Attack | recall | 99,3983% (50.382/50.687) | 96,9420% (49.137/50.687) | -2,4563 |
+| Random Forest | DoS/DDoS | recall | 99,7115% (48.392/48.532) | 99,9485% (48.507/48.532) | +0,2370 |
+| Random Forest | Attack ngoài DoS/DDoS | recall | 92,3434% (1.990/2.155) | 29,2343% (630/2.155) | -63,1090 |
 
 <details>
 <summary>Đối chiếu ablation ở ngưỡng ưu tiên recall</summary>
 
 | Mô hình | Nhóm | Chỉ số | Đầy đủ (Ngày 6) | Ablation DoS/DDoS | Chênh lệch (điểm %) |
 | --- | --- | --- | ---: | ---: | ---: |
-| MLP | Benign | FPR | 0,9485% (2.809/296.144) | 0,9185% (2.720/296.144) | -0,0301 |
-| MLP | Toàn bộ Attack | recall | 99,5206% (50.444/50.687) | 95,4860% (48.399/50.687) | -4,0346 |
-| MLP | DoS/DDoS | recall | 99,6930% (48.383/48.532) | 99,5838% (48.330/48.532) | -0,1092 |
-| MLP | Attack ngoài DoS/DDoS | recall | 95,6381% (2.061/2.155) | 3,2019% (69/2.155) | -92,4362 |
-| Random Forest | Benign | FPR | 1,0451% (3.095/296.144) | 0,9985% (2.957/296.144) | -0,0466 |
-| Random Forest | Toàn bộ Attack | recall | 99,9566% (50.665/50.687) | 97,0939% (49.214/50.687) | -2,8627 |
+| MLP | Benign | FPR | 0,9485% (2.809/296.144) | 0,9563% (2.832/296.144) | +0,0078 |
+| MLP | Toàn bộ Attack | recall | 99,5206% (50.444/50.687) | 95,5965% (48.455/50.687) | -3,9241 |
+| MLP | DoS/DDoS | recall | 99,6930% (48.383/48.532) | 99,6744% (48.374/48.532) | -0,0185 |
+| MLP | Attack ngoài DoS/DDoS | recall | 95,6381% (2.061/2.155) | 3,7587% (81/2.155) | -91,8794 |
+| Random Forest | Benign | FPR | 1,0451% (3.095/296.144) | 1,0042% (2.974/296.144) | -0,0409 |
+| Random Forest | Toàn bộ Attack | recall | 99,9566% (50.665/50.687) | 97,1827% (49.259/50.687) | -2,7739 |
 | Random Forest | DoS/DDoS | recall | 99,9938% (48.529/48.532) | 99,9938% (48.529/48.532) | +0,0000 |
-| Random Forest | Attack ngoài DoS/DDoS | recall | 99,1183% (2.136/2.155) | 31,7865% (685/2.155) | -67,3318 |
+| Random Forest | Attack ngoài DoS/DDoS | recall | 99,1183% (2.136/2.155) | 33,8747% (730/2.155) | -65,2436 |
 
 </details>
 
-Ở nhóm DoS/DDoS, recall MLP đổi **-0,31 điểm phần trăm** và recall Random Forest đổi **+0,14 điểm phần trăm**. Ở nhóm Attack còn lại, recall MLP giảm từ **78,1439% (1.684/2.155)** xuống **1,5313% (33/2.155)**. Recall Random Forest giảm từ **92,3434% (1.990/2.155)** xuống **15,3132% (330/2.155)**. Một kết luận dựa chủ yếu trên nhóm DoS/DDoS sẽ bỏ qua mức giảm lớn ở các nhãn còn lại. [Chỉ số ablation](../results/day8_dos_ablation_test_metrics.csv) · [Recall theo nhãn](../results/day8_dos_ablation_test_recall_by_label.csv) · [Bảng đối chiếu](../results/day8_dos_ablation_test_comparison.csv)
+Ở nhóm DoS/DDoS, recall MLP đổi **-0,23 điểm phần trăm** và recall Random Forest đổi **+0,24 điểm phần trăm**. Ở nhóm Attack còn lại, recall MLP giảm từ **78,1439% (1.684/2.155)** xuống **1,3921% (30/2.155)**. Recall Random Forest giảm từ **92,3434% (1.990/2.155)** xuống **29,2343% (630/2.155)**. Một kết luận dựa chủ yếu trên nhóm DoS/DDoS sẽ bỏ qua mức giảm lớn ở các nhãn còn lại. [Chỉ số ablation](../results/day8_dos_ablation_test_metrics.csv) · [Recall theo nhãn](../results/day8_dos_ablation_test_recall_by_label.csv) · [Bảng đối chiếu](../results/day8_dos_ablation_test_comparison.csv)
 
 ## 6. Hướng phát triển từ kết quả
 
+### Kiểm tra thăm dò các nhóm đặc trưng
+
+Trong lượt thăm dò Benign/DoS/DDoS trên ba tệp, phép quét đơn biến lấy giá trị lớn hơn giữa ROC-AUC và 1 − ROC-AUC của mỗi đặc trưng trên validation. Cả 77 đặc trưng đều dưới 0,97 theo thước đo này và ba đặc trưng đứng đầu thuộc nhóm IAT (khoảng thời gian giữa các gói). Chỉ số đơn biến cho biết khả năng phân biệt của từng cột và có thể bỏ sót tương tác giữa các cột.
+
+Khi huấn luyện lại Random Forest sau khi bỏ 14 cột IAT và chọn lại ngưỡng Max F1, F1 trên validation thay đổi từ **0,998312** lên **0,998397**, còn FPR tăng từ **0,0338%** lên **0,0670%**. Hai kết quả thăm dò này gợi ý lặp lại phép loại nhóm đặc trưng trên phân vùng 8 tệp và Friday, với cùng quy tắc chọn ngưỡng từ validation. Đối chiếu AP, recall theo nhãn và FPR trên test để thấy sự đánh đổi.
+
+### Phép thử tiếp theo
+
 - **Đo riêng ảnh hưởng của ngày thu thập và họ tấn công.** Khi có tập bổ sung với cùng họ Attack thu ở nhiều ngày, tạo một phép thử theo ngày với các họ xuất hiện ở cả train và test. Thực hiện thêm một phép thử giữ riêng họ Attack trong điều kiện thu thập tương đương. Báo cáo recall theo họ và FPR bên cạnh chỉ số tổng hợp.
-- **Đánh giá độ bao phủ nhãn và chi phí chặn nhầm.** Bổ sung mẫu Bot, PortScan và Web Attack qua các phiên thu thập độc lập. Dùng validation để chọn điểm vận hành theo chi phí của từng loại lỗi, rồi đo lại tỷ lệ Attack bị Drop và Benign bị Drop trên một tập giữ riêng.
+- **Đánh giá chính sách phản ứng theo chi phí chặn nhầm.** Bổ sung mẫu Bot, PortScan và Web Attack qua các phiên thu thập độc lập. So sánh chính sách Drop tại Max F1 với chính sách cảnh báo ở ngưỡng thấp và Drop ở ngưỡng cao. Chọn ngưỡng trên validation rồi dùng cùng các điểm MLP trên một tập giữ riêng để đo tỷ lệ Drop theo nhãn, tỷ lệ Benign bị Drop và số cảnh báo.
+- **Đo thời gian phản ứng đầu cuối.** Ghi thời điểm quan sát luồng, hoàn tất trích đặc trưng, sinh điểm và xác nhận thực hiện hành động. Báo cáo p50/p95 từ lúc quan sát đến lúc phản ứng và thông lượng theo luồng mỗi giây. [Đo suy luận Ngày 6](Ngay_06_full_scope.md#4-độ-trễ-suy-luận-p50p95) · [Đo quyết định Ngày 7](Ngay_07_full_scope.md#4-thời-gian-ra-quyết-định)
 
 ## 7. Lệnh PowerShell đã thực thi
 

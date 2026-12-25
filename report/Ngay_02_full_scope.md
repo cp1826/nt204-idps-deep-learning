@@ -20,7 +20,7 @@ Dùng DuckDB đếm trực tiếp theo tên tệp và giá trị `Label` trong `
 | `WebAttacks-Thursday` | 155.820 | 153.677 | 2.143 |
 | **Tổng** | **2.313.810** | **1.977.318** | **336.492** |
 
-Attack chiếm **14,54%** dữ liệu nguồn. Đợt trước dùng **1.265.075 luồng** thuộc Benign, DoS và DDoS trong ba tệp trước khi xử lý trùng. Đợt này đưa cả tám tệp và toàn bộ 15 nhãn vào phạm vi kiểm tra và làm sạch. Mã hóa `target = 0` cho Benign và `target = 1` cho Attack, đồng thời giữ nhãn theo loại để tính recall. [Phạm vi thực nghiệm trước](archive/Ngay_02.md#2-chọn-luồng-cho-thực-nghiệm)
+Attack chiếm **14,54%** dữ liệu nguồn. Cả tám tệp và toàn bộ 15 nhãn được đưa vào kiểm tra và làm sạch, kể cả các nhãn hiếm như Heartbleed, Infiltration và Web Attack - Sql Injection. Mã hóa `target = 0` cho Benign và `target = 1` cho Attack, đồng thời giữ nhãn theo loại để tính recall.
 
 `Heartbleed` (11 luồng), `Infiltration` (36 luồng) và `Web Attack - Sql Injection` (21 luồng) đều thuộc phạm vi. Trong bảng recall, ghi số luồng phát hiện trên tổng số luồng của nhãn trong tập đang chấm và chú thích cỡ mẫu nhỏ. Với nhãn vắng mặt, ghi `N/A (0 mẫu)`.
 
@@ -52,7 +52,7 @@ Trước và sau ánh xạ, tệp có **153.677 Benign** và tổng cộng **155
 | `Down/Up Ratio` | `int8`, `int16` | `int16` |
 | `Fwd Header Length` | `int32`, `int64` | `int64` |
 
-Hai cột bổ sung so với lần rà ba tệp là `Down/Up Ratio`, có kiểu `int16` ở `Infiltration-Thursday`, và `Fwd Header Length`, có kiểu `int64` ở `Bruteforce-Tuesday`. Giá trị nhỏ nhất của `Fwd Header Length` trong tệp Tuesday là **−32.212.234.632**, nằm ngoài miền `int32`. Giữ độ rộng `int64` khi ghép và tạo nhóm theo vector đặc trưng. [Log kiểm tra cột 8 tệp](Ngay_02_kiem_tra_cot.txt) · [Phần rà cột của đợt ba tệp](archive/Ngay_02.md#3-kiểm-tra-cột-và-kiểu-dữ-liệu)
+`Down/Up Ratio` có kiểu `int16` ở `Infiltration-Thursday`. `Fwd Header Length` có kiểu `int64` ở `Bruteforce-Tuesday` và đạt giá trị nhỏ nhất **−32.212.234.632**, nằm ngoài miền `int32`. Giữ độ rộng `int64` khi ghép và tạo nhóm theo vector đặc trưng. [Log kiểm tra cột 8 tệp](Ngay_02_kiem_tra_cot.txt)
 
 Danh sách đầu vào của hai mô hình là 77 đặc trưng theo thứ tự cột đã đối chiếu. Lưu `Label`, `target`, tên tệp nguồn, định danh bản ghi và `group_id` để chấm kết quả hoặc truy vết.
 

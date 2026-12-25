@@ -7,20 +7,20 @@
   "models": {
     "MLP": {
       "checkpoint": "checkpoints/day8_dos_ablation_mlp.joblib",
-      "sha256": "e42d4d19c42d85ed707869401f749a855d9d620fa28b996fc09c73108db589d2",
+      "sha256": "c8b8d14a67a603e378fe6d053cb64baae85dea01d2883f7d8542fc8cf92228cd",
       "validation_scores": "results/day8_dos_ablation_mlp_validation.parquet",
       "thresholds": {
-        "Max F1": 0.7441005706787109,
-        "Max recall @ FPR <= 1%": 0.05218099430203438
+        "Max F1": 0.6830828785896301,
+        "Max recall @ FPR <= 1%": 0.06767575442790985
       }
     },
     "Random Forest": {
       "checkpoint": "checkpoints/day8_dos_ablation_rf.joblib",
-      "sha256": "6f4cf09677a3858e308b36ecd38e26ef2c98d16cc4caf82faf55457ea0fb56b8",
+      "sha256": "994e1932b778dd31818f07e99f621eede14c8db6892b39b4076f93c8ebf2e360",
       "validation_scores": "results/day8_dos_ablation_rf_validation.parquet",
       "thresholds": {
-        "Max F1": 0.15164541333251338,
-        "Max recall @ FPR <= 1%": 0.020689655172413793
+        "Max F1": 0.08383310783669998,
+        "Max recall @ FPR <= 1%": 0.01905907354799137
       }
     }
   },
